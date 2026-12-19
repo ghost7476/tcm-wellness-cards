@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日常症狀對症調理案例拆解｜TCM Wellness Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1E565E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <style>
+    .scenario-stage { max-width: 920px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
+    .scenario-meta-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-sub); }
+    .scenario-card { background: var(--bg-card); border-radius: 16px; border: 1.5px solid #DFD7C8; padding: 18px 20px; box-shadow: 0 6px 20px rgba(43, 38, 32, 0.06); }
+    html.dark-mode .scenario-card { background: #1E293B; border-color: #334155; }
+    .scenario-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .scenario-badge { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #EEF6F5; color: #1E565E; border: 1px solid #9FC4C6; }
+    .scenario-badge.amber { background: #FDF6EB; color: #9A5B13; border-color: #DFB77E; }
+    .scenario-badge.orange { background: #FFF5EC; color: #B45309; border-color: #F4C08A; }
+    .scenario-badge.rose { background: #FCF2F0; color: #A8382B; border-color: #E2A9A1; }
+    html.dark-mode .scenario-badge { background: rgba(30, 86, 94, 0.4); color: #99F6E4; border-color: rgba(45, 212, 191, 0.35); }
+    .scenario-title { font-size: 17px; font-weight: 900; color: var(--text-main); line-height: 1.4; margin-bottom: 10px; }
+    .scenario-quote { background: var(--note-bg); border-left: 4px solid #1E565E; border-radius: 8px; padding: 11px 14px; font-size: 13.8px; color: var(--text-main); margin-bottom: 12px; line-height: 1.6; }
+    .bang-btn { border: 1.5px solid #B4711E; background: #FDF6EB; color: #9A5B13; font-weight: 800; font-size: 13px; padding: 6px 15px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease; }
+    .bang-btn:hover, .bang-btn.open { background: #B4711E; color: #FFFDF9; }
+    .scenario-analysis { margin-top: 12px; padding: 15px; border-radius: 12px; background: #FAF7F0; border: 1.5px dashed #CFC4B0; display: none; font-size: 13.8px; line-height: 1.65; }
+    html.dark-mode .scenario-analysis { background: #0F172A; border-color: #475569; }
+    .scenario-analysis.open { display: block; }
+    .scenario-verdict { font-weight: 900; color: #A84232; margin-bottom: 6px; font-size: 14.5px; }
+    html.dark-mode .scenario-verdict { color: #FCA5A5; }
+    .scenario-steps { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .scenario-steps li { background: var(--bg-card); border: 1px solid #E5DEC9; border-radius: 8px; padding: 8px 12px; }
+    html.dark-mode .scenario-steps li { background: #1E293B; border-color: #334155; }
+    .scenario-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .direct-pill { text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #1E565E; color: #FFFDF9; transition: opacity 0.15s; }
+    .direct-pill:hover { opacity: 0.9; }
+    .direct-pill.visual { background: #6E4B8A; }
+    .direct-pill.secondary { background: #2F6F4E; }
+    @media (max-width: 760px) {
+      .scenario-stage { padding: 0 10px; gap: 12px; }
+      .scenario-card { padding: 14px 13px; }
+      .scenario-title { font-size: 15.5px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="對症案例工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🌿 體質調理</a>
+          <a class="nav-link-btn" href="acupoints.html">👆 日常穴位</a>
+          <a class="nav-link-btn active-page" href="cases.html">🍵 對症案例</a>
+          <a class="nav-link-btn" href="reference.html">🧭 自測與時辰</a>
+        </div>
+        <div class="toolbar-actions">
+          <input id="caseSearch" class="search-input" type="search" placeholder="搜尋症狀（失眠、肩頸、胃脹、經痛...）" aria-label="搜尋調理案例" />
+          <button id="toggleAllBtn" class="tool-btn" type="button">📂 全部展開</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="生活情境篩選">
+        <span class="species-row-label">🍵 生活情境：</span>
+        <button class="level-tab active" data-cat="ALL" type="button">全部案例（4）</button>
+        <button class="level-tab" data-cat="office" type="button">💻 上班族久坐</button>
+        <button class="level-tab" data-cat="sleep" type="button">🌙 熬夜與壓力</button>
+        <button class="level-tab" data-cat="gut" type="button">🥣 飲食與腸胃</button>
+        <button class="level-tab" data-cat="season" type="button">🌸 換季與婦科</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>🍵 <strong>生活症狀對症調理拆解：</strong>點擊每篇案例的「<strong>！展開調理拆解</strong>」查看體質辨證與穴位食療步驟，並可一鍵直達對應心智圖與 SVG 視覺分頁。</span>
+  </div>
+
+  <main class="scenario-stage">
+    <div class="scenario-meta-bar">
+      <span id="caseCount"></span>
+      <a href="reference.html" style="color:#1E565E;font-weight:800;text-decoration:none;">🧭 不確定自己的體質？去做 30 秒體質自測 →</a>
+    </div>
+    <div id="caseList" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </main>
+
+  <script src="data/cases_data.js?v=20261219-1"></script>
+  <script src="site_ux.js?v=20261219-1"></script>
+  <script>
+    (() => {
+      const listEl = document.getElementById("caseList");
+      const countEl = document.getElementById("caseCount");
+      const searchEl = document.getElementById("caseSearch");
+      const toggleAllBtn = document.getElementById("toggleAllBtn");
+      const tabs = document.querySelectorAll(".level-tab");
+      const allCases = window.CASE_CARDS || [];
+
+      let activeCat = "ALL";
+      let query = "";
+      let allExpanded = false;
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        const q = query.trim().toLowerCase();
+        const items = allCases.filter((sc) => {
+          if (activeCat !== "ALL" && sc.category !== activeCat) return false;
+          if (!q) return true;
+          const hay = `${sc.id} ${sc.categoryLabel} ${sc.badge} ${sc.title} ${sc.quote} ${sc.verdict} ${sc.summary} ${(sc.steps || []).join(" ")}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        countEl.textContent = `顯示 ${items.length} / ${allCases.length} 篇生活調理案例`;
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="empty-state">找不到符合關鍵字的調理案例，請試試其他關鍵字。</div>`;
+          return;
+        }
+
+        const hashId = window.location.hash.replace(/^#/, "");
+
+        listEl.innerHTML = items
+          .map((sc) => {
+            const isOpen = allExpanded || hashId === sc.id;
+            const stepsHtml = (sc.steps || []).map((st) => `<li>${esc(st)}</li>`).join("");
+            const linksHtml = (sc.links || [])
+              .map((l) => `<a class="direct-pill ${esc(l.kind || "")}" href="${esc(l.href)}">${esc(l.label)}</a>`)
+              .join("");
+
+            return `
+              <article class="scenario-card" id="${esc(sc.id)}">
+                <div class="scenario-head">
+                  <span class="scenario-badge ${esc(sc.badgeColor || "")}">${esc(sc.categoryLabel)}</span>
+                  <span class="scenario-badge">${esc(sc.badge)}</span>
+                </div>
+                <h2 class="scenario-title">${esc(sc.title)}</h2>
+                <blockquote class="scenario-quote">${esc(sc.quote)}</blockquote>
+                <button class="bang-btn ${isOpen ? "open" : ""}" type="button" data-toggle="${esc(sc.id)}">
+                  ${isOpen ? "▾ 收合調理拆解" : "！展開調理拆解"}
+                </button>
+                <div class="scenario-analysis ${isOpen ? "open" : ""}" data-panel="${esc(sc.id)}">
+                  <div class="scenario-verdict">🌿 ${esc(sc.verdict)}</div>
+                  <p>${esc(sc.summary)}</p>
+                  <ul class="scenario-steps">${stepsHtml}</ul>
+                  <div class="scenario-links">${linksHtml}</div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll(".bang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.toggle;
+            const panel = listEl.querySelector(`.scenario-analysis[data-panel="${id}"]`);
+            if (!panel) return;
+            const nowOpen = panel.classList.toggle("open");
+            btn.classList.toggle("open", nowOpen);
+            btn.textContent = nowOpen ? "▾ 收合調理拆解" : "！展開調理拆解";
+          });
+        });
+      }
+
+      tabs.forEach((t) => {
+        t.addEventListener("click", () => {
+          activeCat = t.dataset.cat;
+          tabs.forEach((b) => b.classList.toggle("active", b === t));
+          render();
+        });
+      });
+
+      searchEl.addEventListener("input", () => {
+        query = searchEl.value;
+        render();
+      });
+
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        toggleAllBtn.textContent = allExpanded ? "📁 全部收合" : "📂 全部展開";
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

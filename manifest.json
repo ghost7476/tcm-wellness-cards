@@ -1,0 +1,17 @@
+{
+  "name": "中醫體質調理與日常穴位養生圖卡",
+  "short_name": "中醫養生圖卡",
+  "description": "純靜態中醫九大體質調理、日常居家穴位取穴、對症情境拆解與十二時辰子午流注養生 PWA。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#1E565E",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

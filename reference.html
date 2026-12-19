@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 秒體質簡易自測與十二時辰養生表｜TCM Wellness Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1E565E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <style>
+    .ref-stage { max-width: 960px; margin: 16px auto 56px; padding: 0 14px; display: flex; flex-direction: column; gap: 22px; }
+    .ref-section { background: var(--bg-card); border: 1.5px solid #DFD7C8; border-radius: 18px; padding: 20px 22px; box-shadow: 0 8px 24px rgba(43, 38, 32, 0.06); }
+    html.dark-mode .ref-section { background: #1E293B; border-color: #334155; }
+    .ref-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .ref-title { font-size: 19px; font-weight: 900; color: #1E565E; }
+    html.dark-mode .ref-title { color: #5EEAD4; }
+    .ref-sub { font-size: 13.5px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.55; }
+
+    /* Self Check Quiz */
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 9px; margin-bottom: 16px; }
+    .quiz-item { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #E5DEC9; background: #FAF7F0; cursor: pointer; font-size: 13.5px; line-height: 1.5; transition: all 0.14s ease; }
+    .quiz-item:hover { border-color: #1E565E; }
+    .quiz-item.checked { background: #EEF6F5; border-color: #1E565E; font-weight: 700; }
+    html.dark-mode .quiz-item { background: #0F172A; border-color: #334155; }
+    html.dark-mode .quiz-item.checked { background: rgba(30, 86, 94, 0.35); border-color: #2DD4BF; }
+    .quiz-item input { margin-top: 3px; accent-color: #1E565E; width: 16px; height: 16px; flex-shrink: 0; }
+
+    .quiz-result-box { border-radius: 14px; border: 1.5px solid #8FC0A6; background: #EFF7F2; padding: 16px 18px; }
+    html.dark-mode .quiz-result-box { background: rgba(15, 118, 110, 0.18); border-color: #2DD4BF; }
+    .quiz-result-label { font-size: 12px; font-weight: 800; color: #2F6F4E; letter-spacing: 0.4px; margin-bottom: 8px; }
+    html.dark-mode .quiz-result-label { color: #5EEAD4; }
+    .result-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .result-card { background: var(--bg-card); border: 1px solid #D5E4DA; border-radius: 12px; padding: 13px 15px; }
+    html.dark-mode .result-card { background: #1E293B; border-color: #334155; }
+    .result-name { font-size: 16px; font-weight: 900; color: var(--text-main); margin-bottom: 5px; }
+    .result-desc { font-size: 13px; color: var(--text-sub); line-height: 1.55; margin-bottom: 10px; }
+    .result-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-link { text-decoration: none; font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: #1E565E; color: #FFFDF9; }
+    .pill-link.alt { background: #2F6F4E; }
+
+    /* 12-Meridian Clock Grid */
+    .now-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(135deg, #1E565E, #2F6F4E); color: #FFFDF9; border-radius: 14px; padding: 14px 18px; margin-bottom: 14px; }
+    .now-banner strong { font-size: 16px; }
+    .now-banner-sub { font-size: 13px; opacity: 0.94; margin-top: 3px; }
+    .clock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 11px; }
+    .clock-card { border: 1.5px solid #E5DEC9; background: #FAF7F0; border-radius: 13px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; transition: all 0.15s ease; }
+    html.dark-mode .clock-card { background: #0F172A; border-color: #334155; }
+    .clock-card.is-now { border-color: #B4711E; background: #FDF6EB; box-shadow: 0 0 0 2px rgba(180, 113, 30, 0.2); }
+    html.dark-mode .clock-card.is-now { background: rgba(180, 113, 30, 0.22); border-color: #F59E0B; }
+    .clock-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .clock-branch { font-size: 15px; font-weight: 900; color: var(--text-main); }
+    .clock-time { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #E9E2D2; color: #5C5346; }
+    .clock-card.is-now .clock-time { background: #B4711E; color: #FFFDF9; }
+    html.dark-mode .clock-time { background: #334155; color: #E2E8F0; }
+    .clock-organ { font-size: 12.5px; font-weight: 800; color: #1E565E; }
+    html.dark-mode .clock-organ { color: #5EEAD4; }
+    .clock-do { font-size: 12.5px; color: var(--text-main); line-height: 1.5; }
+    .clock-dont { font-size: 12px; color: #A8382B; line-height: 1.45; }
+    html.dark-mode .clock-dont { color: #FCA5A5; }
+    .clock-link { margin-top: auto; padding-top: 4px; }
+
+    @media (max-width: 680px) {
+      .ref-stage { padding: 0 10px; gap: 14px; }
+      .ref-section { padding: 15px 14px; }
+      .quiz-grid { grid-template-columns: 1fr; }
+      .clock-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="自測與時辰工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🌿 體質調理</a>
+          <a class="nav-link-btn" href="acupoints.html">👆 日常穴位</a>
+          <a class="nav-link-btn" href="cases.html">🍵 對症案例</a>
+          <a class="nav-link-btn active-page" href="reference.html">🧭 自測與時辰</a>
+        </div>
+        <div class="toolbar-actions">
+          <button id="resetQuizBtn" class="tool-btn" type="button">🔄 清除勾選</button>
+          <button id="printBtn" class="tool-btn" type="button" onclick="window.print()">🖨 列印 / PDF</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>🧭 <strong>體質自測與子午流注速查：</strong>自測結果反映你近期的體質傾向（現代人常同時具備 2 種兼夾體質），點選結果即可直達對應圖卡與穴位；本測驗僅供自我覺察，不取代中醫師辨證。</span>
+  </div>
+
+  <main class="ref-stage">
+    <!-- 上半部：30 秒體質簡易自測 -->
+    <section class="ref-section" aria-labelledby="quizHeading">
+      <div class="ref-head">
+        <h1 class="ref-title" id="quizHeading">📋 30 秒中醫體質簡易自測表</h1>
+        <span style="font-size:12.5px;color:var(--text-sub);font-weight:700;">勾選符合你「最近 1–3 個月」的身體表現</span>
+      </div>
+      <p class="ref-sub">可複選多項，系統會即時整理出你最可能的 1–2 種主體質／兼夾體質，並直接推薦對應的體質調理圖卡與入門穴位。</p>
+
+      <div id="quizGrid" class="quiz-grid"></div>
+      <div id="quizResult" class="quiz-result-box"></div>
+    </section>
+
+    <!-- 下半部：十二時辰子午流注養生表 -->
+    <section class="ref-section" aria-labelledby="clockHeading">
+      <div class="ref-head">
+        <h2 class="ref-title" id="clockHeading">🕰️ 十二時辰・子午流注養生速查表</h2>
+        <span style="font-size:12.5px;color:var(--text-sub);font-weight:700;">自動標示你目前的當令經絡</span>
+      </div>
+      <p class="ref-sub">中醫認為氣血每天依序流經十二正經，每兩小時由一條經絡「當班」。順著時辰作息與按壓當令經絡穴位，事半功倍！</p>
+
+      <div id="nowBanner" class="now-banner"></div>
+      <div id="clockGrid" class="clock-grid"></div>
+    </section>
+  </main>
+
+  <script src="data/reference_db.js?v=20261219-1"></script>
+  <script src="site_ux.js?v=20261219-1"></script>
+  <script>
+    (() => {
+      const quizData = window.TCM_SELF_CHECK || { questions: [], profiles: {} };
+      const clockData = window.MERIDIAN_CLOCK || [];
+      const quizGrid = document.getElementById("quizGrid");
+      const quizResult = document.getElementById("quizResult");
+      const resetBtn = document.getElementById("resetQuizBtn");
+      const nowBanner = document.getElementById("nowBanner");
+      const clockGrid = document.getElementById("clockGrid");
+
+      const checkedIds = new Set();
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderQuiz() {
+        quizGrid.innerHTML = quizData.questions
+          .map((q) => {
+            const isChecked = checkedIds.has(q.id);
+            return `
+              <label class="quiz-item ${isChecked ? "checked" : ""}">
+                <input type="checkbox" value="${esc(q.id)}" ${isChecked ? "checked" : ""} />
+                <span>${esc(q.text)}</span>
+              </label>
+            `;
+          })
+          .join("");
+
+        quizGrid.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            if (cb.checked) checkedIds.add(cb.value);
+            else checkedIds.delete(cb.value);
+            cb.closest(".quiz-item").classList.toggle("checked", cb.checked);
+            renderQuizResult();
+          });
+        });
+
+        renderQuizResult();
+      }
+
+      function renderQuizResult() {
+        const scores = {};
+        quizData.questions.forEach((q) => {
+          if (!checkedIds.has(q.id)) return;
+          Object.entries(q.weights || {}).forEach(([k, v]) => {
+            scores[k] = (scores[k] || 0) + v;
+          });
+        });
+
+        const ranked = Object.entries(scores)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 2)
+          .map(([id]) => quizData.profiles[id])
+          .filter(Boolean);
+
+        const displayList = ranked.length ? ranked : [quizData.profiles["T1-01"]].filter(Boolean);
+        const headingText = ranked.length
+          ? `✨ 依你勾選的 ${checkedIds.size} 項表現，最建議優先查看以下 ${displayList.length} 張體質圖卡：`
+          : "🌿 尚未勾選偏頗症狀（預設顯示平和質保養指引，請勾選上方符合你的敘述）：";
+
+        quizResult.innerHTML = `
+          <div class="quiz-result-label">${esc(headingText)}</div>
+          <div class="result-cards">
+            ${displayList
+              .map(
+                (p) => `
+                <div class="result-card">
+                  <div class="result-name">${esc(p.name)}</div>
+                  <div class="result-desc">${esc(p.summary)}</div>
+                  <div class="result-links">
+                    <a class="pill-link" href="${esc(p.href)}">🌿 看完整體質圖卡 →</a>
+                    ${(p.acupoints || [])
+                      .map((a) => `<a class="pill-link alt" href="${esc(a.href)}">${esc(a.label)}</a>`)
+                      .join("")}
+                  </div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      resetBtn.addEventListener("click", () => {
+        checkedIds.clear();
+        renderQuiz();
+      });
+
+      function isCurrentShichen(item, hour) {
+        if (item.startHour > item.endHour) {
+          return hour >= item.startHour || hour < item.endHour;
+        }
+        return hour >= item.startHour && hour < item.endHour;
+      }
+
+      function renderClock() {
+        const now = new Date();
+        const hour = now.getHours();
+        const pad = (n) => String(n).padStart(2, "0");
+        const timeStr = `${pad(hour)}:${pad(now.getMinutes())}`;
+
+        const current = clockData.find((c) => isCurrentShichen(c, hour)) || clockData[0];
+        if (current) {
+          nowBanner.innerHTML = `
+            <div>
+              <strong>${esc(current.icon)} 現在時間 ${timeStr} · 當令時辰：${esc(current.branch)}（${esc(current.hours)}）— ${esc(current.organ)}</strong>
+              <div class="now-banner-sub">✅ 宜：${esc(current.doTip)}</div>
+            </div>
+            <a class="pill-link" style="background:rgba(255,253,249,0.2);border:1px solid rgba(255,253,249,0.5);" href="${esc(current.acupoint.href)}">${esc(current.acupoint.label)} →</a>
+          `;
+        }
+
+        clockGrid.innerHTML = clockData
+          .map((item) => {
+            const isNow = isCurrentShichen(item, hour);
+            return `
+              <article class="clock-card ${isNow ? "is-now" : ""}">
+                <div class="clock-top">
+                  <span class="clock-branch">${esc(item.icon)} ${esc(item.branch)}</span>
+                  <span class="clock-time">${isNow ? "● 當令 " : ""}${esc(item.hours)}</span>
+                </div>
+                <div class="clock-organ">${esc(item.organ)}</div>
+                <div class="clock-do">✅ ${esc(item.doTip)}</div>
+                <div class="clock-dont">✕ ${esc(item.dontTip)}</div>
+                <div class="clock-link">
+                  <a class="pill-link alt" href="${esc(item.acupoint.href)}">${esc(item.acupoint.label)} →</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      renderQuiz();
+      renderClock();
+    })();
+  </script>
+</body>
+</html>

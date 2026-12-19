@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日常居家必備穴位養生圖卡｜TCM Wellness Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1E565E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="visuals.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="穴位圖卡工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🌿 體質調理</a>
+          <a class="nav-link-btn active-page" href="acupoints.html">👆 日常穴位</a>
+          <a class="nav-link-btn" href="cases.html">🍵 對症案例</a>
+          <a class="nav-link-btn" href="reference.html">🧭 自測與時辰</a>
+        </div>
+
+        <div class="toolbar-actions">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋穴位、部位、不適（如：足三里、胃脹、失眠）..." aria-label="搜尋穴位圖卡" />
+          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
+          <div class="export-group">
+            <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出 PNG</button>
+            <div id="exportMenu" class="export-menu" role="menu">
+              <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟自測遮罩：將匯出空白記憶卡</div>
+              <button class="export-menu-item" data-export-mode="current" type="button">
+                <span>🖼️ 只匯出目前視圖</span>
+                <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="full" type="button">
+                <span>📚 匯出完整圖卡</span>
+                <span class="export-menu-sub">展開心智圖＋全部視覺分頁直式拼圖</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="story" type="button">
+                <span>📱 社群養生限動卡（9:16）</span>
+                <span class="export-menu-sub">1080×1920 IG / Threads 精選卡</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-card" type="button">
+                <span>🃏 匯出本卡 Anki (.tsv)</span>
+                <span class="export-menu-sub">單卡穴位重點匯入 Anki 牌組</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-level" type="button">
+                <span>🗂 匯出本部位 Anki (.tsv)</span>
+                <span class="export-menu-sub">匯出目前篩選部位全部穴位</span>
+              </button>
+            </div>
+          </div>
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="穴位部位篩選">
+        <span class="species-row-label">👆 身體部位：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部（13）</button>
+        <button class="level-tab" data-level="A1" type="button">💆 頭面頸肩</button>
+        <button class="level-tab" data-level="A2" type="button">🫁 胸腹軀幹</button>
+        <button class="level-tab" data-level="A3" type="button">✋ 上肢手部</button>
+        <button class="level-tab" data-level="A4" type="button">🦵 下肢足部</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>👆 <strong>日常居家穴位保健圖鑑：</strong>穴位按壓以「<strong>酸、麻、脹</strong>」微微得氣感為原則，切忌暴力按壓至瘀青；<strong>孕婦、皮膚破損、高燒急性期或凝血異常者</strong>請先諮詢專業醫師，留意紅底禁忌標示。</span>
+  </div>
+
+  <div class="card-nav-strip">
+    <button id="prevBtn" class="nav-btn" type="button">← 上一張</button>
+    <select id="cardSelect" class="nav-select" aria-label="選擇穴位圖卡"></select>
+    <button id="nextBtn" class="nav-btn" type="button">下一張 →</button>
+  </div>
+
+  <main class="stage" id="cardStage"></main>
+
+  <script>window.APP_MODE = "acupoints";</script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="data/acupoint_cards.js?v=20261219-1"></script>
+  <script src="data/visuals_overlay.js?v=20261219-1"></script>
+  <script src="visuals.js?v=20261219-1"></script>
+  <script src="app.js?v=20261219-1"></script>
+  <script src="site_ux.js?v=20261219-1"></script>
+</body>
+</html>

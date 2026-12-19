@@ -1,0 +1,1207 @@
+/* ===========================
+   Shared Visual Learning Aids
+   (Slot Bar, Tabs, Matrix, Timeline, Scale, Venn, Arrows)
+   =========================== */
+
+/* 1. Grammar Slot Bar (常駐語序積木條) */
+.slot-bar-box {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.slot-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.slot-bar-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.slot-bar-hint {
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.slot-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slot-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  min-width: 68px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.slot-block-main {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.slot-block-role {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.slot-plus {
+  font-size: 14px;
+  font-weight: 900;
+  color: #94A3B8;
+  user-select: none;
+}
+
+/* Slot semantic colors */
+.slot-noun {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+.slot-particle {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+.slot-verb {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1E40AF;
+}
+.slot-core {
+  background: var(--theme-soft);
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+.slot-mod {
+  background: #F5F3FF;
+  border-color: #C4B5FD;
+  color: #5B21B6;
+}
+
+.slot-example-strip {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed #E2E8F0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.slot-ex-chip {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+
+/* 2. Card-Internal View Tabs (卡片內分頁切換) */
+.card-view-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 5px;
+  background: #F1F5F9;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.card-view-tab-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.card-view-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+
+.card-view-tab:hover {
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.card-view-tab.active {
+  background: #FFFFFF;
+  color: var(--theme-primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.card-view-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+}
+
+.card-view-panel {
+  display: none;
+}
+
+.card-view-panel.active {
+  display: block;
+  animation: viewTabFade 0.18s ease-out;
+}
+
+@keyframes viewTabFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* When exporting FULL learning card, show all panels stacked cleanly */
+.card-sheet.exporting-full .card-view-tabs {
+  display: none;
+}
+.card-sheet.exporting-full .card-view-panel {
+  display: block !important;
+  margin-bottom: 22px;
+  padding-top: 6px;
+}
+.card-sheet.exporting-full .card-view-panel + .card-view-panel {
+  border-top: 2px dashed #CBD5E1;
+  padding-top: 16px;
+}
+.card-sheet.exporting-full .export-section-divider {
+  display: flex !important;
+}
+
+.export-section-divider {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--theme-primary);
+  background: var(--theme-soft);
+  border: 1.5px solid var(--theme-border);
+  border-radius: 9px;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+}
+.export-divider-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.export-divider-meta {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #475569;
+  background: #FFFFFF;
+  border: 1px solid var(--theme-border);
+  padding: 1px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+
+/* Shared Panel Wrapper */
+.visual-panel-card {
+  background: #FFFFFF;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.visual-panel-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.visual-panel-sub {
+  font-size: 12.8px;
+  color: #475569;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+/* 3. Conjugation Matrix (動詞變形矩陣) */
+.matrix-table-wrap {
+  overflow-x: auto;
+  border-radius: 11px;
+  border: 1.5px solid #DCE3EA;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #FFFFFF;
+}
+
+.matrix-table th {
+  background: #F1F5F9;
+  color: #1E293B;
+  font-weight: 800;
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1.5px solid #CBD5E1;
+  white-space: nowrap;
+}
+
+.matrix-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid #E2E8F0;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+.matrix-table tr:last-child td {
+  border-bottom: none;
+}
+
+.matrix-table tr.is-exception td {
+  background: #FFFBEB;
+}
+
+.matrix-group-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mg-g1 { background: #DBEAFE; color: #1D4ED8; }
+.mg-g2 { background: #D1FAE5; color: #047857; }
+.mg-g3 { background: #F3E8FF; color: #7E22CE; }
+.mg-ex { background: #FEE2E2; color: #B91C1C; }
+
+.matrix-ending {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.matrix-rule {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--theme-primary);
+}
+
+.matrix-ex-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.matrix-ex-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  color: #111827;
+}
+
+.matrix-note-bar {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  font-size: 12.5px;
+  color: #991B1B;
+  line-height: 1.5;
+}
+
+/* 4. Timeline / Duration Track (時態／體貌時間軸) */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-track-card {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.timeline-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.timeline-tag {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFF;
+  padding: 2px 11px;
+  border-radius: 999px;
+}
+
+.timeline-nuance {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.timeline-svg-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.timeline-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.timeline-ex-row {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+/* 5. Politeness & Nuance Scale (語氣／禮貌度光譜尺) */
+.scale-svg-wrap {
+  width: 100%;
+  margin-bottom: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  padding: 10px 10px 6px;
+}
+
+.scale-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scale-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scale-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.scale-rank-badge {
+  flex-shrink: 0;
+  min-width: 78px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #FFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.scale-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.scale-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.scale-item-jp {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.scale-scene-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #E2E8F0;
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+
+/* 6. Venn / Swap Boundary Diagram (交集韋恩圖 / 替換邊界) */
+.venn-svg-wrap {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto 14px;
+}
+
+.venn-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.venn-zones-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.venn-zone {
+  border-radius: 11px;
+  padding: 11px 12px;
+  border: 1.5px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.venn-zone.zone-left {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+}
+.venn-zone.zone-mid {
+  background: #F5F3FF;
+  border-color: #C4B5FD;
+}
+.venn-zone.zone-right {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+}
+
+.venn-zone-head {
+  font-size: 12.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zone-left .venn-zone-head { color: #1D4ED8; }
+.zone-mid .venn-zone-head { color: #6D28D9; }
+.zone-right .venn-zone-head { color: #047857; }
+
+.venn-ex-card {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 8px 9px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.venn-ex-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.venn-ex-jp {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.45;
+}
+
+.venn-ex-bad {
+  margin-top: 4px;
+  font-size: 11.8px;
+  color: #B91C1C;
+  background: #FEF2F2;
+  padding: 3px 6px;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+.venn-ex-tip {
+  margin-top: 4px;
+  font-size: 11.8px;
+  color: #5B21B6;
+  background: #F5F3FF;
+  padding: 3px 6px;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+/* 7. Perspective / Direction Arrows (視角箭頭圖) */
+.arrows-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.arrow-card {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arrow-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.arrow-badge {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #FFF;
+}
+
+.arrow-svg-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 6px;
+}
+
+.arrow-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arrow-ex-box {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: 1px solid #E2E8F0;
+}
+
+/* Export Dropdown / Mode Button */
+.export-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  padding: 5px;
+  min-width: 195px;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 200;
+}
+
+.export-menu.open {
+  display: flex;
+}
+
+.export-menu-item {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #1E293B;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.export-menu-item:hover {
+  background: #F1F5F9;
+}
+
+.export-menu-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748B;
+}
+
+.export-quiz-badge {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 11.2px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  text-align: center;
+}
+
+/* 8. Collocation Strip (高頻搭配詞膠囊列) */
+.colloc-strip-box {
+  background: #FAFCFF;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.colloc-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.colloc-strip-label {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #1E293B;
+}
+
+.colloc-strip-hint {
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.colloc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 8px;
+}
+
+.colloc-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.colloc-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.colloc-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.colloc-part {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.3;
+}
+
+.colloc-noun {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+.colloc-verb {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1D4ED8;
+}
+.colloc-adv {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #B45309;
+}
+.colloc-adj {
+  background: #FDF2F8;
+  border-color: #F9A8D4;
+  color: #BE185D;
+}
+.colloc-core {
+  background: var(--theme-soft);
+  border-color: var(--theme-border);
+  color: var(--theme-primary);
+}
+
+.colloc-join {
+  font-size: 11px;
+  font-weight: 900;
+  color: #94A3B8;
+  user-select: none;
+}
+
+.colloc-kana {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 11px;
+  color: #94A3B8;
+  line-height: 1.35;
+}
+
+.colloc-zh {
+  font-size: 12px;
+  color: #334155;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* 9. Pitch Accent & Transitive/Intransitive Tab (高低音／自他動詞分頁) */
+.accent-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.8px;
+  color: #475569;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.accent-pairs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accent-pair-row {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.accent-pair-concept {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #CBD5E1;
+}
+
+.accent-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.accent-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.accent-side {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.accent-side.role-vi {
+  border-color: #99F6E4;
+  background: #FBFEFD;
+}
+.accent-side.role-vt {
+  border-color: #FED7AA;
+  background: #FFFDFA;
+}
+
+.accent-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.accent-word-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.accent-role-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.accent-role-pill.role-vi {
+  background: #CCFBF1;
+  color: #0F766E;
+}
+.accent-role-pill.role-vt {
+  background: #FFEDD5;
+  color: #C2410C;
+}
+.accent-role-pill.role-neutral {
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+}
+
+.accent-word {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.pitch-type-pill {
+  font-size: 10.8px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pt-heiban { background: #E0F2FE; color: #0369A1; }
+.pt-atamadaka { background: #FEE2E2; color: #B91C1C; }
+.pt-nakadaka { background: #F3E8FF; color: #7E22CE; }
+.pt-odaka { background: #FEF3C7; color: #B45309; }
+
+.pitch-svg-wrap {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 4px 8px;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+}
+
+.pitch-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.accent-zh {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.accent-ex-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+
+.accent-ex-jp {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.accent-note {
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.accent-tip-bar {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--theme-soft);
+  border: 1px solid var(--theme-border);
+  font-size: 12.5px;
+  color: #1E293B;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .venn-zones-grid {
+    grid-template-columns: 1fr;
+  }
+  .scale-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .accent-pair-grid {
+    grid-template-columns: 1fr;
+  }
+  .colloc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   Clinical Reference & Vet Shared Decision-Making Tab
+   ========================================================= */
+.clinical-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+
+.clinical-header-box {
+  background: linear-gradient(135deg, #F0F9FF 0%, #EEF2FF 100%);
+  border: 1.5px solid #BFDBFE;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+html.dark-mode .clinical-header-box {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.25) 0%, rgba(49, 46, 129, 0.25) 100%);
+  border-color: rgba(147, 197, 253, 0.35);
+}
+
+.clinical-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1E3A8A;
+  margin-bottom: 4px;
+}
+html.dark-mode .clinical-title { color: #93C5FD; }
+
+.clinical-staging {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .clinical-grid { grid-template-columns: 1fr; }
+}
+
+.clinical-box {
+  background: var(--bg-card);
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+html.dark-mode .clinical-box {
+  background: #1E293B;
+  border-color: #334155;
+}
+
+.clinical-box-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clinical-ddx-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.clinical-ddx-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+html.dark-mode .clinical-ddx-chip {
+  background: #0F172A;
+  color: #CBD5E1;
+  border-color: #475569;
+}
+
+.clinical-workup-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.clinical-workup-table th,
+.clinical-workup-table td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px dashed #E2E8F0;
+  vertical-align: top;
+}
+html.dark-mode .clinical-workup-table th,
+html.dark-mode .clinical-workup-table td {
+  border-bottom-color: #334155;
+}
+.clinical-workup-table th {
+  font-weight: 800;
+  color: #475569;
+  background: #F8FAFC;
+}
+html.dark-mode .clinical-workup-table th {
+  color: #CBD5E1;
+  background: #0F172A;
+}
+
+.clinical-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.8px;
+  color: var(--text-main);
+}
+.clinical-list li {
+  padding-left: 16px;
+  position: relative;
+}
+.clinical-list li::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  font-weight: 900;
+  color: var(--theme-primary);
+}
+
+.clinical-contra-box {
+  background: #FEF2F2;
+  border: 1.5px solid #FECACA;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+html.dark-mode .clinical-contra-box {
+  background: rgba(153, 27, 27, 0.22);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+.clinical-contra-box .clinical-box-title {
+  color: #B91C1C;
+}
+html.dark-mode .clinical-contra-box .clinical-box-title {
+  color: #FCA5A5;
+}
+
+.clinical-ref-bar {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  background: var(--note-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+/* =========================================================
+   Mobile Optimization for Visual Tabs & Matrix Tables
+   ========================================================= */
+@media (max-width: 760px) {
+  .card-view-tabs {
+    padding: 6px 8px;
+  }
+  .card-view-tab-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  .card-view-tab-group::-webkit-scrollbar {
+    display: none;
+  }
+  .card-view-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+  .matrix-table-wrap::before {
+    content: "↔ 左右滑動查看完整表格";
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 4px;
+    text-align: right;
+  }
+}
