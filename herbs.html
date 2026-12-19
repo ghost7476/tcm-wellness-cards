@@ -67,6 +67,22 @@
     .herb-link-pill:hover { background: #1E565E; color: #FFFDF9; }
     html.dark-mode .herb-link-pill { background: rgba(30, 86, 94, 0.35); color: #99F6E4; border-color: rgba(45, 212, 191, 0.35); }
 
+    /* Section switcher (NHI Herbs vs Herbal Tea Recipes) */
+    .mode-switch-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-switch-btn { flex: 1; min-width: 210px; border: 1.5px solid #CFC4B0; background: var(--bg-card); color: var(--text-sub); font-size: 14.5px; font-weight: 900; padding: 10px 16px; border-radius: 13px; cursor: pointer; transition: all 0.15s ease; }
+    .mode-switch-btn.active { background: linear-gradient(135deg, #1E565E, #2F6F4E); border-color: #1E565E; color: #FFFDF9; box-shadow: 0 6px 16px rgba(30, 86, 94, 0.18); }
+    html.dark-mode .mode-switch-btn { background: #1E293B; border-color: #475569; color: #CBD5E1; }
+
+    /* Western-TCM Interaction Table */
+    .inter-table-wrap { overflow-x: auto; margin-top: 10px; }
+    .inter-table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+    .inter-table th, .inter-table td { border: 1px solid #E5DEC9; padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.5; }
+    .inter-table th { background: #F5EFE2; color: #1E565E; font-weight: 900; }
+    .inter-table td strong { color: #9F2F23; }
+    html.dark-mode .inter-table th { background: #0F172A; color: #5EEAD4; border-color: #334155; }
+    html.dark-mode .inter-table td { border-color: #334155; color: #E2E8F0; }
+    html.dark-mode .inter-table td strong { color: #FCA5A5; }
+
     @media (max-width: 720px) {
       .herbs-stage { padding: 0 10px; gap: 12px; }
       .herbs-grid { grid-template-columns: 1fr; }
@@ -112,6 +128,11 @@
   </div>
 
   <main class="herbs-stage">
+    <div class="mode-switch-bar" role="tablist" aria-label="健保中藥與漢方茶飲切換">
+      <button class="mode-switch-btn active" data-section="herbs" type="button">💊 健保核可科學中藥（62 項）</button>
+      <button class="mode-switch-btn" data-section="teas" type="button">🍵 居家安全漢方茶飲與湯品（12 道）</button>
+    </div>
+
     <details class="bag-guide">
       <summary>
         <span>🧾 看懂中醫藥袋與科學中藥 4 大常識（點擊展開）</span>
@@ -137,29 +158,91 @@
       </div>
     </details>
 
-    <div class="kind-bar">
-      <div class="kind-pills" role="tablist" aria-label="複方與單方切換">
-        <button class="kind-pill active" data-kind="ALL" type="button">全部（40）</button>
-        <button class="kind-pill" data-kind="formula" type="button">📦 健保複方（24）</button>
-        <button class="kind-pill" data-kind="single" type="button">🌱 健保單方（16）</button>
+    <details class="bag-guide">
+      <summary>
+        <span>⚠️ 常見中西藥交互作用速查表（有吃慢性病西藥必看！）</span>
+        <span style="font-size:12px;opacity:0.8;">▾ 展開／收合</span>
+      </summary>
+      <div class="inter-table-wrap">
+        <table class="inter-table">
+          <thead>
+            <tr>
+              <th>正在服用的西藥類別</th>
+              <th>須特別留意的中藥／方劑</th>
+              <th>可能風險與安全建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>抗凝血劑／抗血小板藥</strong><br>（Warfarin、阿斯匹靈、保栓通等）</td>
+              <td>丹參、當歸、川芎、紅花、桃仁、銀杏、血府逐瘀湯、疏經活血湯、桂枝茯苓丸、大量枸杞</td>
+              <td>可能加乘抗凝血作用、增加瘀青或出血風險；就診務必主動出示西藥單，手術前 1–2 週須告知醫師。</td>
+            </tr>
+            <tr>
+              <td><strong>降血壓藥／心律不整藥</strong></td>
+              <td>含麻黃方劑（葛根湯、小青龍湯、麻杏甘石湯）、高劑量甘草（芍藥甘草湯）、附子肉桂（濟生腎氣丸）</td>
+              <td>麻黃與附子可能使心跳加速或血壓上升；長期高劑量甘草可能造成水腫與低血鉀。</td>
+            </tr>
+            <tr>
+              <td><strong>降血糖藥／胰島素</strong></td>
+              <td>人參、黃耆、知母、地黃類（六味地黃丸等）、含糖量高之大棗桂圓湯飲</td>
+              <td>部分滋陰補氣藥具輔助降糖效果，併用須定期監測血糖防低血糖；甘甜湯飲則須留意血糖波動。</td>
+            </tr>
+            <tr>
+              <td><strong>甲狀腺素／胃藥制酸劑</strong></td>
+              <td>含海藻昆布（高碘）、含麻黃方劑、海螵蛸（碳酸鈣）</td>
+              <td>甲狀腺亢進須避開麻黃與高碘藥材；海螵蛸等礦物藥會影響部分西藥吸收，務必間隔 2 小時以上。</td>
+            </tr>
+            <tr>
+              <td><strong>鎮靜安眠藥／抗憂鬱藥</strong></td>
+              <td>酸棗仁湯、天王補心丹、遠志、夜交藤、甘麥大棗湯</td>
+              <td>合併使用可能加強嗜睡感，切勿自行停掉原本的精神科西藥，請由中西醫師共同評估微調。</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <span id="herbCount" class="herb-count"></span>
+    </details>
+
+    <div id="herbsSection">
+      <div class="kind-bar" style="margin-bottom:14px;">
+        <div class="kind-pills" role="tablist" aria-label="複方與單方切換">
+          <button class="kind-pill active" data-kind="ALL" type="button">全部（62）</button>
+          <button class="kind-pill" data-kind="formula" type="button">📦 健保複方（36）</button>
+          <button class="kind-pill" data-kind="single" type="button">🌱 健保單方（26）</button>
+        </div>
+        <span id="herbCount" class="herb-count"></span>
+      </div>
+      <section id="herbsGrid" class="herbs-grid"></section>
     </div>
 
-    <section id="herbsGrid" class="herbs-grid"></section>
+    <div id="teasSection" hidden>
+      <div class="kind-bar" style="margin-bottom:14px;">
+        <span style="font-size:13.5px;font-weight:800;color:var(--text-main);">🍵 12 道居家 3 味安全漢方茶飲與湯品（超市／中藥房輕鬆買齊）</span>
+        <span id="teaCount" class="herb-count"></span>
+      </div>
+      <section id="teasGrid" class="herbs-grid"></section>
+    </div>
   </main>
 
-  <script src="data/herbs_db.js?v=20261219-4"></script>
-  <script src="site_ux.js?v=20261219-4"></script>
+  <script src="data/herbs_db.js?v=20261219-5"></script>
+  <script src="data/tea_recipes.js?v=20261219-5"></script>
+  <script src="site_ux.js?v=20261219-5"></script>
   <script>
     (() => {
       const allHerbs = window.TCM_HERBS_DB || [];
+      const allTeas = window.TCM_TEA_RECIPES || [];
+      const herbsSection = document.getElementById("herbsSection");
+      const teasSection = document.getElementById("teasSection");
       const gridEl = document.getElementById("herbsGrid");
+      const teasGridEl = document.getElementById("teasGrid");
       const countEl = document.getElementById("herbCount");
+      const teaCountEl = document.getElementById("teaCount");
       const searchEl = document.getElementById("herbSearch");
       const catTabs = document.querySelectorAll(".level-tab");
       const kindPills = document.querySelectorAll(".kind-pill");
+      const modeBtns = document.querySelectorAll(".mode-switch-btn");
 
+      let activeSection = "herbs";
       let activeKind = "ALL";
       let activeCat = "ALL";
       let query = "";
@@ -168,28 +251,67 @@
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
+      function renderTeas() {
+        const q = query.trim().toLowerCase();
+        const items = allTeas.filter((t) => {
+          if (activeCat !== "ALL" && t.category !== activeCat) return false;
+          if (!q) return true;
+          return `${t.id} ${t.categoryLabel} ${t.name} ${t.bestFor} ${t.ingredients} ${t.method} ${t.caution}`.toLowerCase().includes(q);
+        });
+        teaCountEl.textContent = `顯示 ${items.length} / ${allTeas.length} 道茶飲湯品`;
+        if (!items.length) {
+          teasGridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">找不到符合條件的漢方茶飲，請切換「全部功效」或清除搜尋。</div>`;
+          return;
+        }
+        teasGridEl.innerHTML = items
+          .map((t) => {
+            const linksHtml = (t.links || []).map((l) => `<a class="herb-link-pill" href="${esc(l.href)}">${esc(l.label)} →</a>`).join("");
+            return `
+              <article class="herb-card" id="${esc(t.id)}">
+                <div class="herb-head">
+                  <div class="herb-badges">
+                    <span class="nhi-pill single">${esc(t.categoryLabel)}</span>
+                    <span class="cat-pill">${esc(t.bestFor)}</span>
+                  </div>
+                  <span class="herb-id">${esc(t.id)}</span>
+                </div>
+                <div class="herb-name-row"><h2 class="herb-name">${esc(t.name)}</h2></div>
+                <div class="herb-comp"><strong>🧺 材料比例：</strong>${esc(t.ingredients)}</div>
+                <div class="herb-prop">🫖 沖泡／煮法：${esc(t.method)}</div>
+                <div class="herb-caution">⚠️ <strong>飲用禁忌：</strong>${esc(t.caution)}</div>
+                ${linksHtml ? `<div class="herb-links">${linksHtml}</div>` : ""}
+              </article>
+            `;
+          })
+          .join("");
+      }
+
       function render() {
+        herbsSection.hidden = activeSection !== "herbs";
+        teasSection.hidden = activeSection !== "teas";
+        if (activeSection === "teas") {
+          renderTeas();
+          return;
+        }
+
         const q = query.trim().toLowerCase();
         const hashId = window.location.hash.replace(/^#/, "");
+        if (hashId.startsWith("TEA-")) {
+          activeSection = "teas";
+          modeBtns.forEach((b) => b.classList.toggle("active", b.dataset.section === "teas"));
+          herbsSection.hidden = true;
+          teasSection.hidden = false;
+          renderTeas();
+          return;
+        }
 
         const items = allHerbs.filter((h) => {
           if (activeKind !== "ALL" && h.kind !== activeKind) return false;
           if (activeCat !== "ALL" && h.category !== activeCat) return false;
           if (!q) return true;
           const hay = [
-            h.id,
-            h.nhiType,
-            h.categoryLabel,
-            h.name,
-            h.alias,
-            h.property,
-            h.plainEffect,
-            h.composition,
-            ...(h.targets || []),
-            h.caution
-          ]
-            .join(" ")
-            .toLowerCase();
+            h.id, h.nhiType, h.categoryLabel, h.name, h.alias, h.property, h.plainEffect, h.composition, ...(h.targets || []), h.caution
+          ].join(" ").toLowerCase();
           return hay.includes(q);
         });
 
@@ -204,9 +326,7 @@
           .map((h) => {
             const isTarget = hashId && hashId === h.id;
             const targetsHtml = (h.targets || []).map((t) => `<li>${esc(t)}</li>`).join("");
-            const linksHtml = (h.relatedLinks || [])
-              .map((l) => `<a class="herb-link-pill" href="${esc(l.href)}">${esc(l.label)} →</a>`)
-              .join("");
+            const linksHtml = (h.relatedLinks || []).map((l) => `<a class="herb-link-pill" href="${esc(l.href)}">${esc(l.label)} →</a>`).join("");
             const compLabel = h.kind === "formula" ? "組成藥材：" : "藥材來源：";
 
             return `
@@ -238,6 +358,14 @@
           if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSection = btn.dataset.section;
+          modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
 
       kindPills.forEach((btn) => {
         btn.addEventListener("click", () => {

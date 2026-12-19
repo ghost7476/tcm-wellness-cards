@@ -22,6 +22,10 @@ window.TCM_ACUPOINT_MAPS = {
     points: [
       { x: 108, y: 96, label: "左風池", labelX: 74, labelY: 112, anchor: "end" },
       { x: 152, y: 96, label: "右風池", labelX: 186, labelY: 112, anchor: "start" }
+    ],
+    imgPoints: [
+      { x: 176, y: 160, label: "左風池", labelX: 112, labelY: 174, anchor: "end" },
+      { x: 224, y: 160, label: "右風池", labelX: 288, labelY: 174, anchor: "start" }
     ]
   },
   "A1-03": {
@@ -35,6 +39,10 @@ window.TCM_ACUPOINT_MAPS = {
     points: [
       { x: 115, y: 95, label: "迎香", labelX: 78, labelY: 100, anchor: "end" },
       { x: 145, y: 95, label: "迎香", labelX: 182, labelY: 100, anchor: "start" }
+    ],
+    imgPoints: [
+      { x: 180, y: 162, label: "迎香", labelX: 116, labelY: 168, anchor: "end" },
+      { x: 220, y: 162, label: "迎香", labelX: 284, labelY: 168, anchor: "start" }
     ]
   },
   "A1-04": {
@@ -48,6 +56,10 @@ window.TCM_ACUPOINT_MAPS = {
     points: [
       { x: 92, y: 66, label: "太陽", labelX: 58, labelY: 56, anchor: "end" },
       { x: 168, y: 66, label: "太陽", labelX: 202, labelY: 56, anchor: "start" }
+    ],
+    imgPoints: [
+      { x: 144, y: 120, label: "太陽", labelX: 90, labelY: 102, anchor: "end" },
+      { x: 256, y: 120, label: "太陽", labelX: 310, labelY: 102, anchor: "start" }
     ]
   },
   "A1-05": {
@@ -59,6 +71,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "中指由印堂往上輕推至髮際（開天門）30–50 下",
     caution: "勿用指甲揪痧刮破微血管留紫痕",
     points: [{ x: 130, y: 58, label: "印堂穴", labelX: 174, labelY: 42, anchor: "start" }],
+    imgPoints: [{ x: 200, y: 108, label: "印堂穴", labelX: 274, labelY: 74, anchor: "start" }],
     measure: { x1: 130, y1: 52, x2: 130, y2: 28, tx: 136, ty: 38, text: "↑ 開天門上推" }
   },
 
@@ -72,6 +85,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "掌根由上往下輕緩推擦 30–50 下，配合深吐氣",
     caution: "禁止猛搥胸口；突發壓榨性胸痛冒冷汗須立即 119",
     points: [{ x: 130, y: 48, label: "膻中穴", labelX: 82, labelY: 36, anchor: "end" }],
+    imgPoints: [{ x: 200, y: 118, label: "膻中穴", labelX: 110, labelY: 94, anchor: "end" }],
     measure: { x1: 130, y1: 54, x2: 130, y2: 72, tx: 136, ty: 68, text: "↓ 由上往下推" }
   },
   "A2-02": {
@@ -83,6 +97,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "掌心疊放順時針溫和摩腹 3–5 分鐘（可溫敷）",
     caution: "飯後 30 分鐘內勿重壓；孕婦避免腹部重按溫灸",
     points: [{ x: 130, y: 82, label: "中脘穴", labelX: 80, labelY: 82, anchor: "end" }],
+    imgPoints: [{ x: 200, y: 178, label: "中脘穴", labelX: 112, labelY: 178, anchor: "end" }],
     measure: { x1: 118, y1: 82, x2: 118, y2: 100, tx: 112, ty: 95, anchor: "end", text: "臍上 4 寸" }
   },
   "A2-03": {
@@ -94,6 +109,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "搓熱掌心順時針溫摩 3 分鐘，或暖暖包隔衣熱敷",
     caution: "孕婦嚴禁按壓與艾灸！陰虛火旺者勿過度溫灸",
     points: [{ x: 130, y: 126, label: "關元穴", labelX: 82, labelY: 128, anchor: "end" }],
+    imgPoints: [{ x: 200, y: 260, label: "關元穴", labelX: 112, labelY: 262, anchor: "end" }],
     measure: { x1: 142, y1: 102, x2: 142, y2: 126, tx: 148, ty: 118, text: "臍下 3 寸(四指)" }
   },
   "A2-04": {
@@ -105,6 +121,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "掌心搓熱疊放順時針輕摩＋腹式深呼吸 3–5 分鐘",
     caution: "孕婦嚴禁按壓與艾灸；飽食後 30 分鐘內勿深壓",
     points: [{ x: 130, y: 114, label: "氣海穴", labelX: 82, labelY: 116, anchor: "end" }],
+    imgPoints: [{ x: 200, y: 240, label: "氣海穴", labelX: 112, labelY: 242, anchor: "end" }],
     measure: { x1: 142, y1: 101, x2: 142, y2: 114, tx: 148, ty: 113, text: "臍下 1.5 寸(兩指)" }
   },
   "A2-05": {
@@ -119,6 +136,10 @@ window.TCM_ACUPOINT_MAPS = {
       { x: 108, y: 100, label: "左天樞", labelX: 74, labelY: 102, anchor: "end" },
       { x: 152, y: 100, label: "右天樞", labelX: 184, labelY: 120, anchor: "start" }
     ],
+    imgPoints: [
+      { x: 168, y: 221, label: "左天樞", labelX: 104, labelY: 224, anchor: "end" },
+      { x: 232, y: 221, label: "右天樞", labelX: 296, labelY: 224, anchor: "start" }
+    ],
     measure: { x1: 108, y1: 110, x2: 130, y2: 110, tx: 119, ty: 122, anchor: "middle", text: "旁開 2 寸" }
   },
 
@@ -132,6 +153,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "對側拇指深按骨側點揉 2–3 分鐘（非捏虎口軟肉）",
     caution: "孕婦絕對禁止按壓合谷穴！",
     points: [{ x: 101, y: 94, label: "合谷穴", labelX: 60, labelY: 104, anchor: "end" }],
+    imgPoints: [{ x: 166, y: 168, label: "合谷穴", labelX: 100, labelY: 186, anchor: "end" }],
     measure: { x1: 88, y1: 96, x2: 106, y2: 92, tx: 54, ty: 120, anchor: "start", text: "→ 朝食指骨側壓" }
   },
   "A3-02": {
@@ -143,6 +165,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "握拳微屈腕浮出兩筋，拇指深緩點揉 2–3 分鐘",
     caution: "腕隧道症候群者輕柔施作；心臟急症胸痛須立即就醫",
     points: [{ x: 129, y: 114, label: "內關穴", labelX: 170, labelY: 116, anchor: "start" }],
+    imgPoints: [{ x: 198, y: 224, label: "內關穴", labelX: 274, labelY: 226, anchor: "start" }],
     measure: { x1: 114, y1: 86, x2: 114, y2: 114, tx: 108, ty: 104, anchor: "end", text: "腕上 2 寸(三指)" }
   },
   "A3-03": {
@@ -153,7 +176,8 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "順小指往下摸到腕橫紋硬筋內側凹窩",
     technique: "睡前 15 分鐘慢節奏極輕柔按揉 2–3 分鐘配深呼吸",
     caution: "切忌用力按痛反而刺激清醒；力道宜輕、慢、柔",
-    points: [{ x: 150, y: 86, label: "神門穴", labelX: 182, labelY: 86, anchor: "start" }]
+    points: [{ x: 150, y: 86, label: "神門穴", labelX: 182, labelY: 86, anchor: "start" }],
+    imgPoints: [{ x: 224, y: 188, label: "神門穴", labelX: 288, labelY: 186, anchor: "start" }]
   },
   "A3-04": {
     template: "arm_outer",
@@ -163,7 +187,8 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "手臂彎起肘紋外側端一按即酸脹處",
     technique: "拇指垂直有力點揉 2–3 分鐘（實熱體質免艾灸）",
     caution: "陽虛怕冷者勿過度清瀉；孕婦避免強刺激",
-    points: [{ x: 74, y: 104, label: "曲池穴", labelX: 106, labelY: 134, anchor: "start" }]
+    points: [{ x: 74, y: 104, label: "曲池穴", labelX: 106, labelY: 134, anchor: "start" }],
+    imgPoints: [{ x: 126, y: 206, label: "曲池穴", labelX: 190, labelY: 174, anchor: "start" }]
   },
   "A3-05": {
     template: "arm_outer",
@@ -174,6 +199,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "指尖輕緩掐揉骨縫 2 分鐘，治落枕可配慢轉脖子",
     caution: "媽媽手急性紅腫發炎期暫停重壓，勿用指甲掐破皮",
     points: [{ x: 150, y: 92, label: "列缺穴", labelX: 146, labelY: 58, anchor: "middle" }],
+    imgPoints: [{ x: 232, y: 214, label: "列缺穴", labelX: 226, labelY: 156, anchor: "middle" }],
     measure: { x1: 150, y1: 122, x2: 168, y2: 122, tx: 159, ty: 136, anchor: "middle", text: "腕上 1.5 寸" }
   },
   "A3-06": {
@@ -184,7 +210,8 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "握拳中指點掌心，一秒定位",
     technique: "拇指點揉 1–2 分鐘，或雙掌搓熱輕罩眼眶／搓湧泉",
     caution: "搓熱捂眼時掌心微拱罩眼眶即可，絕勿壓迫眼球",
-    points: [{ x: 129, y: 66, label: "勞宮穴", labelX: 174, labelY: 64, anchor: "start" }]
+    points: [{ x: 129, y: 66, label: "勞宮穴", labelX: 174, labelY: 64, anchor: "start" }],
+    imgPoints: [{ x: 198, y: 138, label: "勞宮穴", labelX: 282, labelY: 134, anchor: "start" }]
   },
 
   // ================= A4 下肢足部 =================
@@ -276,6 +303,10 @@ window.TCM_ACUPOINT_MAPS = {
     points: [
       { x: 94, y: 94, label: "安眠", labelX: 68, labelY: 112, anchor: "end" },
       { x: 166, y: 94, label: "安眠", labelX: 192, labelY: 112, anchor: "start" }
+    ],
+    imgPoints: [
+      { x: 160, y: 152, label: "安眠穴", labelX: 100, labelY: 156, anchor: "end" },
+      { x: 240, y: 152, label: "安眠穴", labelX: 300, labelY: 156, anchor: "start" }
     ]
   },
   "A5-02": {
@@ -286,7 +317,8 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "食指與中指指根骨頭後方一指內凹陷（對側勞宮）",
     technique: "深按患側手背出酸脹感，同時極緩慢小幅左右轉頭",
     caution: "伴手臂電擊麻木無力須立即就醫；勿硬扳發炎脖子",
-    points: [{ x: 119, y: 80, label: "落枕穴", labelX: 170, labelY: 82, anchor: "start" }]
+    points: [{ x: 119, y: 80, label: "落枕穴", labelX: 170, labelY: 82, anchor: "start" }],
+    imgPoints: [{ x: 186, y: 148, label: "落枕穴", labelX: 274, labelY: 150, anchor: "start" }]
   },
   "A1-06": {
     template: "shoulder_back",
@@ -299,6 +331,10 @@ window.TCM_ACUPOINT_MAPS = {
     points: [
       { x: 93, y: 72, label: "左肩井", labelX: 66, labelY: 42, anchor: "end" },
       { x: 167, y: 72, label: "右肩井", labelX: 194, labelY: 42, anchor: "start" }
+    ],
+    imgPoints: [
+      { x: 136, y: 232, label: "左肩井", labelX: 84, labelY: 204, anchor: "end" },
+      { x: 264, y: 232, label: "右肩井", labelX: 316, labelY: 204, anchor: "start" }
     ]
   },
   "A5-03": {
@@ -312,6 +348,10 @@ window.TCM_ACUPOINT_MAPS = {
     points: [
       { x: 120, y: 98, label: "腰痛點(內)", labelX: 70, labelY: 112, anchor: "end" },
       { x: 146, y: 98, label: "腰痛點(外)", labelX: 186, labelY: 112, anchor: "start" }
+    ],
+    imgPoints: [
+      { x: 190, y: 178, label: "腰痛點(內)", labelX: 116, labelY: 196, anchor: "end" },
+      { x: 224, y: 180, label: "腰痛點(外)", labelX: 294, labelY: 196, anchor: "start" }
     ]
   },
   "A5-04": {

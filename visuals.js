@@ -1065,56 +1065,106 @@
     `
   };
 
+  const TEMPLATE_IMAGES = {
+    face_front: "images/body_face_front.jpg",
+    head_back: "images/body_head_back.jpg",
+    shoulder_back: "images/body_head_back.jpg",
+    torso_front: "images/body_torso_front.jpg",
+    hand_back: "images/body_hand_back.jpg",
+    forearm_inner: "images/body_forearm_inner.jpg",
+    arm_outer: "images/body_arm_outer.jpg"
+  };
+
   function renderAcupointMap(mapData) {
     if (!mapData || !BODY_TEMPLATES[mapData.template]) return "";
 
-    const points = Array.isArray(mapData.points) ? mapData.points : [];
-    const pointsSvg = points
-      .map((pt) => {
-        const lx = pt.labelX ?? pt.x + 22;
-        const ly = pt.labelY ?? pt.y - 10;
-        const anchor = pt.anchor || (lx >= pt.x ? "start" : "end");
-        return `
-          <circle cx="${pt.x}" cy="${pt.y}" r="11" class="ac-pulse" />
-          <circle cx="${pt.x}" cy="${pt.y}" r="5.2" class="ac-dot" />
-          <circle cx="${pt.x}" cy="${pt.y}" r="2" fill="#FFFDF9" />
-          ${
-            pt.label
-              ? `<line x1="${pt.x}" y1="${pt.y}" x2="${lx}" y2="${ly}" class="ac-callout-line" />
-                 <text x="${anchor === "start" ? lx + 3 : anchor === "end" ? lx - 3 : lx}" y="${ly + 3.5}" text-anchor="${anchor}" class="ac-point-label">${escapeHtml(
-                   pt.label
-                 )}</text>`
-              : ""
-          }
-        `;
-      })
-      .join("");
+    const imgSrc = mapData.image || TEMPLATE_IMAGES[mapData.template] || "";
+    const useImg = Boolean(imgSrc && Array.isArray(mapData.imgPoints) && mapData.imgPoints.length);
 
-    const measureSvg = mapData.measure
-      ? `
-        <line x1="${mapData.measure.x1}" y1="${mapData.measure.y1}" x2="${mapData.measure.x2}" y2="${mapData.measure.y2}" class="ac-measure-line" />
-        <text x="${mapData.measure.tx}" y="${mapData.measure.ty}" text-anchor="${mapData.measure.anchor || "start"}" class="ac-measure-text">${escapeHtml(
-          mapData.measure.text
-        )}</text>
-      `
-      : "";
+    let visualHtml = "";
+    if (useImg) {
+      const pinsSvg = mapData.imgPoints
+        .map((pt) => {
+          const lx = pt.labelX ?? pt.x + 36;
+          const ly = pt.labelY ?? pt.y - 16;
+          const anchor = pt.anchor || (lx >= pt.x ? "start" : "end");
+          return `
+            <circle cx="${pt.x}" cy="${pt.y}" r="16" class="ac-pulse" />
+            <circle cx="${pt.x}" cy="${pt.y}" r="7.5" class="ac-dot" />
+            <circle cx="${pt.x}" cy="${pt.y}" r="2.8" fill="#FFFDF9" />
+            ${
+              pt.label
+                ? `<line x1="${pt.x}" y1="${pt.y}" x2="${lx}" y2="${ly}" class="ac-callout-line" />
+                   <text x="${anchor === "start" ? lx + 5 : anchor === "end" ? lx - 5 : lx}" y="${ly + 5}" text-anchor="${anchor}" class="ac-point-label-img">${escapeHtml(
+                     pt.label
+                   )}</text>`
+                : ""
+            }
+          `;
+        })
+        .join("");
+
+      visualHtml = `
+        <div class="ac-img-stage">
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(mapData.title || "穴位定位示意圖")}" loading="lazy" />
+          <svg class="ac-pin-overlay" viewBox="0 0 400 300" role="img" aria-label="${escapeHtml(mapData.title || "穴位標記")}">
+            ${pinsSvg}
+          </svg>
+        </div>
+      `;
+    } else {
+      const points = Array.isArray(mapData.points) ? mapData.points : [];
+      const pointsSvg = points
+        .map((pt) => {
+          const lx = pt.labelX ?? pt.x + 22;
+          const ly = pt.labelY ?? pt.y - 10;
+          const anchor = pt.anchor || (lx >= pt.x ? "start" : "end");
+          return `
+            <circle cx="${pt.x}" cy="${pt.y}" r="11" class="ac-pulse" />
+            <circle cx="${pt.x}" cy="${pt.y}" r="5.2" class="ac-dot" />
+            <circle cx="${pt.x}" cy="${pt.y}" r="2" fill="#FFFDF9" />
+            ${
+              pt.label
+                ? `<line x1="${pt.x}" y1="${pt.y}" x2="${lx}" y2="${ly}" class="ac-callout-line" />
+                   <text x="${anchor === "start" ? lx + 3 : anchor === "end" ? lx - 3 : lx}" y="${ly + 3.5}" text-anchor="${anchor}" class="ac-point-label">${escapeHtml(
+                     pt.label
+                   )}</text>`
+                : ""
+            }
+          `;
+        })
+        .join("");
+
+      const measureSvg = mapData.measure
+        ? `
+          <line x1="${mapData.measure.x1}" y1="${mapData.measure.y1}" x2="${mapData.measure.x2}" y2="${mapData.measure.y2}" class="ac-measure-line" />
+          <text x="${mapData.measure.tx}" y="${mapData.measure.ty}" text-anchor="${mapData.measure.anchor || "start"}" class="ac-measure-text">${escapeHtml(
+            mapData.measure.text
+          )}</text>
+        `
+        : "";
+
+      visualHtml = `
+        <svg viewBox="0 0 260 156" role="img" aria-label="${escapeHtml(mapData.title || "穴位定位圖")}">
+          ${BODY_TEMPLATES[mapData.template]}
+          ${measureSvg}
+          ${pointsSvg}
+        </svg>
+      `;
+    }
 
     const warningHtml = mapData.caution
       ? `<div class="ac-caution-pill">⚠️ ${escapeHtml(mapData.caution)}</div>`
       : "";
 
     return `
-      <section class="acupoint-locator-box" aria-label="穴位定位極簡 SVG 示意圖">
+      <section class="acupoint-locator-box" aria-label="穴位定位示意圖">
         <div class="ac-svg-col">
-          <svg viewBox="0 0 260 156" role="img" aria-label="${escapeHtml(mapData.title || "穴位定位圖")}">
-            ${BODY_TEMPLATES[mapData.template]}
-            ${measureSvg}
-            ${pointsSvg}
-          </svg>
+          ${visualHtml}
         </div>
         <div class="ac-info-col">
           <div class="ac-info-head">
-            <span class="ac-info-badge">📍 極簡取穴定位圖</span>
+            <span class="ac-info-badge">📍 取穴定位示意圖</span>
             <span class="ac-meridian-pill">${escapeHtml(mapData.meridian || "")}</span>
           </div>
           <div class="ac-info-rows">

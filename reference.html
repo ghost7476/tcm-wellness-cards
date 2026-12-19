@@ -64,6 +64,15 @@
     html.dark-mode .clock-dont { color: #FCA5A5; }
     .clock-link { margin-top: auto; padding-top: 4px; }
 
+    /* Pre-visit TCM 4-Exam Note Card */
+    .note-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .note-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--text-main); }
+    .note-field input, .note-field select { border: 1.5px solid #D8CEBC; background: #FAF7F0; color: var(--text-main); border-radius: 9px; padding: 7px 10px; font-size: 13px; font-family: inherit; }
+    html.dark-mode .note-field input, html.dark-mode .note-field select { background: #0F172A; border-color: #475569; color: #F8FAFC; }
+    .note-preview { width: 100%; min-height: 112px; border: 1.5px dashed #8FC0A6; background: #EFF7F2; color: #2B2620; border-radius: 12px; padding: 11px 13px; font-size: 13px; font-family: inherit; line-height: 1.6; resize: vertical; }
+    html.dark-mode .note-preview { background: #0F172A; border-color: #2DD4BF; color: #E2E8F0; }
+    .note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+
     @media (max-width: 680px) {
       .ref-stage { padding: 0 10px; gap: 14px; }
       .ref-section { padding: 15px 14px; }
@@ -118,6 +127,63 @@
 
       <div id="nowBanner" class="now-banner"></div>
       <div id="clockGrid" class="clock-grid"></div>
+    </section>
+
+    <!-- 第三區：中醫看診前「四診自檢筆記卡」 -->
+    <section class="ref-section" aria-labelledby="previsitHeading">
+      <div class="ref-head">
+        <h2 class="ref-title" id="previsitHeading">🩺 中醫看診前「四診自檢筆記卡」（一鍵複製給醫師）</h2>
+        <span style="font-size:12.5px;color:var(--text-sub);font-weight:700;">問診不漏講，協助醫師精準辨證</span>
+      </div>
+      <p class="ref-sub">看中醫前先花 1 分鐘填寫以下項目，系統會自動整理成清晰的問診摘要（資料僅存於你自己的瀏覽器，不會上傳任何伺服器）。</p>
+
+      <div class="note-form-grid">
+        <label class="note-field">🎯 本次最想改善的主訴
+          <input id="pvChief" type="text" placeholder="例：最近三週淺眠多夢、飯後胃脹" />
+        </label>
+        <label class="note-field">🌡️ 寒熱體感
+          <select id="pvTemp">
+            <option value="平和正常">平和正常</option>
+            <option value="特別怕冷、手腳冰涼">特別怕冷、手腳冰涼</option>
+            <option value="怕熱心煩、手心腳心發熱">怕熱心煩、手心腳心發熱</option>
+            <option value="上熱下寒（嘴破長痘但腳冰冷）">上熱下寒（嘴破長痘但腳冰冷）</option>
+          </select>
+        </label>
+        <label class="note-field">💦 出汗與口渴
+          <select id="pvSweat">
+            <option value="正常，偶爾口渴">正常，偶爾口渴</option>
+            <option value="白天微動就出虛汗（自汗）">白天微動就出虛汗（自汗）</option>
+            <option value="夜間睡覺易盜汗、口乾想喝水">夜間睡覺易盜汗、口乾想喝水</option>
+            <option value="口苦口黏、不太想喝水">口苦口黏、不太想喝水</option>
+          </select>
+        </label>
+        <label class="note-field">🚽 二便狀態
+          <select id="pvBowel">
+            <option value="每日成形通暢">每日成形通暢</option>
+            <option value="大便偏軟黏馬桶、易腹瀉">大便偏軟黏馬桶、易腹瀉</option>
+            <option value="排便偏乾硬或 2–3 天一次（便祕）">排便偏乾硬或 2–3 天一次（便祕）</option>
+            <option value="夜尿偏多（每晚 2 次以上）">夜尿偏多（每晚 2 次以上）</option>
+          </select>
+        </label>
+        <label class="note-field">🌙 睡眠品質
+          <select id="pvSleep">
+            <option value="大致安穩">大致安穩</option>
+            <option value="入睡困難（躺超過 30 分鐘）">入睡困難（躺超過 30 分鐘）</option>
+            <option value="淺眠多夢、半夜易醒">淺眠多夢、半夜易醒</option>
+            <option value="白天極度嗜睡疲倦">白天極度嗜睡疲倦</option>
+          </select>
+        </label>
+        <label class="note-field">💊 目前西藥／慢性病／孕期
+          <input id="pvMeds" type="text" placeholder="例：無；或降血壓藥、抗凝血劑、備孕/懷孕中" />
+        </label>
+      </div>
+
+      <textarea id="pvPreview" class="note-preview" readonly aria-label="看診摘要預覽"></textarea>
+      <div class="note-actions">
+        <button id="pvCopyBtn" class="tool-btn primary" type="button">📋 一鍵複製給醫師</button>
+        <button id="pvClearBtn" class="tool-btn" type="button">🔄 清空重填</button>
+        <span id="pvCopiedMsg" style="font-size:12.5px;font-weight:800;color:#2F6F4E;" hidden>✅ 已複製到剪貼簿！</span>
+      </div>
     </section>
   </main>
 
@@ -259,6 +325,63 @@
 
       renderQuiz();
       renderClock();
+
+      // Pre-visit 4-Exam Note Card
+      const pvEls = {
+        chief: document.getElementById("pvChief"),
+        temp: document.getElementById("pvTemp"),
+        sweat: document.getElementById("pvSweat"),
+        bowel: document.getElementById("pvBowel"),
+        sleep: document.getElementById("pvSleep"),
+        meds: document.getElementById("pvMeds"),
+        preview: document.getElementById("pvPreview"),
+        copyBtn: document.getElementById("pvCopyBtn"),
+        clearBtn: document.getElementById("pvClearBtn"),
+        copiedMsg: document.getElementById("pvCopiedMsg")
+      };
+
+      function updatePrevisit() {
+        const lines = [
+          "【中醫看診前自檢摘要】",
+          `・本次主訴：${(pvEls.chief.value || "（未填寫）").trim()}`,
+          `・寒熱體感：${pvEls.temp.value}`,
+          `・出汗口渴：${pvEls.sweat.value}`,
+          `・二便狀態：${pvEls.bowel.value}`,
+          `・睡眠品質：${pvEls.sleep.value}`,
+          `・目前西藥／過敏／孕期：${(pvEls.meds.value || "無").trim()}`
+        ];
+        pvEls.preview.value = lines.join("\n");
+      }
+
+      [pvEls.chief, pvEls.temp, pvEls.sweat, pvEls.bowel, pvEls.sleep, pvEls.meds].forEach((el) => {
+        el.addEventListener("input", updatePrevisit);
+        el.addEventListener("change", updatePrevisit);
+      });
+
+      pvEls.copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pvEls.preview.value);
+          pvEls.copiedMsg.hidden = false;
+          setTimeout(() => { pvEls.copiedMsg.hidden = true; }, 2400);
+        } catch {
+          pvEls.preview.select();
+          document.execCommand("copy");
+          pvEls.copiedMsg.hidden = false;
+          setTimeout(() => { pvEls.copiedMsg.hidden = true; }, 2400);
+        }
+      });
+
+      pvEls.clearBtn.addEventListener("click", () => {
+        pvEls.chief.value = "";
+        pvEls.meds.value = "";
+        pvEls.temp.selectedIndex = 0;
+        pvEls.sweat.selectedIndex = 0;
+        pvEls.bowel.selectedIndex = 0;
+        pvEls.sleep.selectedIndex = 0;
+        updatePrevisit();
+      });
+
+      updatePrevisit();
     })();
   </script>
 </body>

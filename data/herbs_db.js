@@ -693,5 +693,376 @@ window.TCM_HERBS_DB = [
     targets: ["經血偏暗夾血塊、經行不暢小腹悶痛", "產後惡露不盡輔助調理、微水腫"],
     caution: "【孕婦絕對禁用！】具活血促宮縮作用；經血量原本很大或無血瘀的單純血虛者不適用。",
     relatedLinks: [{ label: "🌿 血瘀質", href: "index.html#T3/T3-03" }]
+  },
+
+  // =========================================================================
+  // 三、進階高頻健保複方擴充（+12 方，複方總計 36 方）
+  // =========================================================================
+  {
+    id: "F-25",
+    kind: "formula",
+    category: "resp",
+    categoryLabel: "🤧 感冒呼吸",
+    nhiType: "健保複方",
+    name: "小柴胡湯",
+    alias: "和解少陽・感冒拖尾第一方",
+    property: "和解少陽・疏肝和胃",
+    plainEffect: "感冒拖了一週還沒好、「忽冷忽熱、嘴巴發苦、沒胃口、胸口肋骨悶脹」最常開立的和解名方！",
+    composition: "柴胡、黃芩、人參、半夏、炙甘草、生薑、大棗",
+    targets: ["感冒後期反覆微燒、忽冷忽熱（往來寒熱）", "口苦咽乾、頭暈、沒食慾噁心", "壓力型胃脹、慢性疲勞與免疫力調節"],
+    caution: "陰虛肝陽上亢（嚴重高血壓頭暈）或有嚴重肝臟疾病者須由醫師謹慎評估劑量。",
+    relatedLinks: [
+      { label: "🌿 氣鬱質", href: "index.html#T3/T3-04" },
+      { label: "👆 內關穴", href: "acupoints.html#A3/A3-02" }
+    ]
+  },
+  {
+    id: "F-26",
+    kind: "formula",
+    category: "resp",
+    categoryLabel: "🤧 感冒呼吸",
+    nhiType: "健保複方",
+    name: "麻杏甘石湯",
+    alias: "肺熱喘咳黃痰專方",
+    property: "辛涼宣泄・清肺平喘",
+    plainEffect: "專治「發燒、咳嗽劇烈、痰黃黏稠、呼吸微喘、口渴」等明顯肺熱型氣管發炎！",
+    composition: "麻黃、杏仁、炙甘草、石膏",
+    targets: ["急性支氣管發炎、劇烈咳嗽伴黃黏痰", "發熱口渴、呼吸略喘促、鼻翼微煽", "偏熱型氣喘發作輔助調理"],
+    caution: "內含麻黃：高血壓、心臟病、甲狀腺亢進者慎用；若屬受寒白稀痰咳嗽（風寒）不適用。",
+    relatedLinks: [{ label: "👆 列缺穴", href: "acupoints.html#A3/A3-05" }]
+  },
+  {
+    id: "F-27",
+    kind: "formula",
+    category: "pain",
+    categoryLabel: "🦴 筋骨止痛",
+    nhiType: "健保複方",
+    name: "芍藥甘草湯",
+    alias: "中醫天然肌肉鬆弛止痛方",
+    property: "養血柔肝・緩急止痛",
+    plainEffect: "只有兩味藥卻超神效！專解「半夜小腿抽筋、肌肉痙攣緊繃、胃痙攣與經期絞痛」。",
+    composition: "白芍、炙甘草（僅兩味藥，專攻緩解平滑肌與骨骼肌痙攣）",
+    targets: ["半夜小腿抽筋、運動後肌肉緊繃抽痛", "緊張型胃痙攣絞痛、經痛痙攣", "坐骨神經緊繃痠痛輔助舒緩"],
+    caution: "內含甘草比例較高，高血壓、水腫或低血鉀體質者不宜自行高劑量長期連續服用。",
+    relatedLinks: [
+      { label: "👆 肩井穴", href: "acupoints.html#A1/A1-06" },
+      { label: "👆 腰痛點", href: "acupoints.html#A5/A5-03" }
+    ]
+  },
+  {
+    id: "F-28",
+    kind: "formula",
+    category: "gut",
+    categoryLabel: "🥣 腸胃消化",
+    nhiType: "健保複方",
+    name: "保和丸",
+    alias: "大餐吃撐・消食化積第一方",
+    property: "消食和胃・行氣化濕",
+    plainEffect: "尾牙聚餐、吃太油太飽導致「肚子撐脹、打嗝有酸腐食物味、不想吃飯」的速效消食方！",
+    composition: "山楂、神麴、半夏、茯苓、陳皮、連翹、萊菔子（白蘿蔔籽）",
+    targets: ["暴飲暴食後的胃脹消化不良、噯腐吞酸", "小朋友吃太多零食積食、食慾不振", "外食油膩引起的輕度腹脹與便軟"],
+    caution: "屬於消導攻積方，症狀緩解後即可停用；純脾胃虛弱（吃很少也累）者不宜長期當補藥吃。",
+    relatedLinks: [
+      { label: "👆 中脘穴", href: "acupoints.html#A2/A2-02" },
+      { label: "👆 足三里", href: "acupoints.html#A4/A4-01" }
+    ]
+  },
+  {
+    id: "F-29",
+    kind: "formula",
+    category: "gut",
+    categoryLabel: "🥣 腸胃消化",
+    nhiType: "健保複方",
+    name: "痛瀉要方",
+    alias: "壓力型腸躁症經典專方",
+    property: "補脾柔肝・祛濕止瀉",
+    plainEffect: "專治「一緊張、開會或生氣就立刻肚子痛想跑廁所，拉完痛感就減輕」的肝鬱脾虛腸躁方！",
+    composition: "白朮、白芍、陳皮、防風（四味精準阻斷木克脾土）",
+    targets: ["壓力型腸躁症（腹瀉型）、一緊張就腹痛腹瀉", "肝鬱脾虛伴隨腸鳴、排便後痛減", "情緒波動誘發的慢性軟便"],
+    caution: "適合「痛→瀉→瀉後痛減」的肝鬱脾虛型；若為細菌感染發燒血便或吃壞肚子急性水瀉須另行就醫。",
+    relatedLinks: [
+      { label: "🌿 肝鬱脾虛", href: "index.html#T4/T4-03" },
+      { label: "👆 天樞穴", href: "acupoints.html#A2/A2-05" }
+    ]
+  },
+  {
+    id: "F-30",
+    kind: "formula",
+    category: "damp",
+    categoryLabel: "💧 祛濕清熱",
+    nhiType: "健保複方",
+    name: "消風散",
+    alias: "蕁麻疹・濕疹皮膚止癢名方",
+    property: "疏風養血・清熱除濕",
+    plainEffect: "中醫皮膚科最常開立的止癢王牌！專治「風濕熱引起的蕁麻疹、濕疹紅疹、越抓越癢滲液」。",
+    composition: "當歸、生地黃、防風、蟬蛻、知母、苦參、胡麻仁、荊芥、蒼朮、牛蒡子、石膏、甘草、木通",
+    targets: ["急性或慢性蕁麻疹、皮膚起風團劇癢", "濕疹、汗皰疹泛紅搔癢、遇熱更癢", "換季皮膚過敏發作期清風止癢"],
+    caution: "藥性偏清涼疏風，服藥期間務必嚴格忌口海鮮發物、酒、辛辣與芒果竹筍；孕婦慎用。",
+    relatedLinks: [
+      { label: "🌿 特稟質", href: "index.html#T4/T4-01" },
+      { label: "👆 血海穴", href: "acupoints.html#A4/A4-07" }
+    ]
+  },
+  {
+    id: "F-31",
+    kind: "formula",
+    category: "damp",
+    categoryLabel: "💧 祛濕清熱",
+    nhiType: "健保複方",
+    name: "清上防風湯",
+    alias: "青春痘・頭面油光紅腫痘專方",
+    property: "清熱解毒・疏風散結",
+    plainEffect: "專清頭面部上焦鬱火！針對「滿臉出油、額頭下巴冒紅腫大膿痘、皮膚發燙」的濕熱痘痘方。",
+    composition: "防風、白芷、連翹、桔梗、黃芩、川芎、黃連、荊芥、梔子、枳殼、薄荷、甘草",
+    targets: ["濕熱質滿臉油光、反覆長紅腫囊腫痘", "脂漏性皮膚炎、毛囊炎偏紅熱型", "熬夜吃炸物後上焦火氣大口苦"],
+    caution: "清熱力道強偏苦寒，若為陽虛怕冷或單純熬夜陰虛乾瘦長小粉刺者不宜久服，以免傷胃腹瀉。",
+    relatedLinks: [
+      { label: "🌿 濕熱質", href: "index.html#T3/T3-02" },
+      { label: "👆 曲池穴", href: "acupoints.html#A3/A3-04" }
+    ]
+  },
+  {
+    id: "F-32",
+    kind: "formula",
+    category: "blood",
+    categoryLabel: "🌸 婦科活血",
+    nhiType: "健保複方",
+    name: "血府逐瘀湯",
+    alias: "胸中血瘀・頑固偏頭痛名方",
+    property: "活血化瘀・行氣止痛",
+    plainEffect: "針對「長期胸悶刺痛、固定位置偏頭痛、壓力失眠多夢、膚色暗沉舌紫」的上焦活血大將！",
+    composition: "桃仁、紅花、當歸、生地黃、川芎、赤芍、牛膝、桔梗、柴胡、枳殼、甘草",
+    targets: ["血瘀質：唇暗舌紫、眼眶黑、固定處刺痛", "頑固偏頭痛、壓力大胸悶心煩失眠", "久坐或情緒壓抑導致氣滯血瘀循環差"],
+    caution: "【孕婦絕對禁用！】活血破瘀力強；正在服西藥抗凝血劑（Warfarin、阿斯匹靈等）或有出血傾向者務必主動告知醫師。",
+    relatedLinks: [
+      { label: "🌿 血瘀質", href: "index.html#T3/T3-03" },
+      { label: "👆 膻中穴", href: "acupoints.html#A2/A2-01" }
+    ]
+  },
+  {
+    id: "F-33",
+    kind: "formula",
+    category: "blood",
+    categoryLabel: "🌸 婦科活血",
+    nhiType: "健保複方",
+    name: "桂枝茯苓丸",
+    alias: "婦科下焦化瘀散結經典方",
+    property: "活血化瘀・緩消癥塊",
+    plainEffect: "婦科門診極常開立！用於「經血暗紅多血塊、下腹悶脹痛經、子宮肌瘤或骨盆腔瘀血體質調理」。",
+    composition: "桂枝、茯苓、牡丹皮、桃仁、赤芍（五味溫通化瘀）",
+    targets: ["血瘀型痛經、經血色暗夾較大血塊", "下腹微硬悶脹、下肢循環不良靜脈微瘀", "婦科良性囊腫／肌瘤之體質輔助調理"],
+    caution: "【孕婦禁用！】經血量過大者行經期間須詢問醫師是否暫停；服抗凝血藥物者須避開併用風險。",
+    relatedLinks: [
+      { label: "🌿 血瘀質", href: "index.html#T3/T3-03" },
+      { label: "👆 血海穴", href: "acupoints.html#A4/A4-07" }
+    ]
+  },
+  {
+    id: "F-34",
+    kind: "formula",
+    category: "blood",
+    categoryLabel: "🌸 婦科活血",
+    nhiType: "健保複方",
+    name: "溫經湯",
+    alias: "宮寒經痛・手腳冰涼調經名方",
+    property: "溫經散寒・養血祛瘀",
+    plainEffect: "專治「小腹冰冷經痛（熱敷就舒服）、經期延後量少夾暗塊、手腳冰冷但嘴唇略乾」的虛寒調經方！",
+    composition: "吳茱萸、當歸、川芎、白芍、人參、桂枝、阿膠、牡丹皮、生薑、甘草、半夏、麥門冬",
+    targets: ["陽虛宮寒經痛、月經後期或量少暗紫", "手腳冰冷、下腹怕吹風受涼", "備孕期虛寒體質溫宮調理"],
+    caution: "整體偏溫補活血，實熱口苦、濕熱帶下黃稠或經血鮮紅大量者不適用。",
+    relatedLinks: [
+      { label: "🌿 陽虛質", href: "index.html#T2/T2-02" },
+      { label: "👆 關元穴", href: "acupoints.html#A2/A2-03" }
+    ]
+  },
+  {
+    id: "F-35",
+    kind: "formula",
+    category: "tonic",
+    categoryLabel: "☀️ 補氣養血",
+    nhiType: "健保複方",
+    name: "知柏地黃丸",
+    alias: "六味地黃丸升級版（降相火）",
+    property: "滋陰降火・清腎中虛熱",
+    plainEffect: "比六味地黃丸多了知母、黃柏！專治「陰虛火旺特別嚴重：盜汗潮熱、耳鳴嘴破、小便黃熱」。",
+    composition: "熟地黃、山茱萸、山藥、澤瀉、茯苓、牡丹皮 ＋ 知母、黃柏",
+    targets: ["嚴重陰虛火旺：手足心發燙、夜間盜汗明顯", "更年期潮熱心煩、熬夜反覆口瘡牙齦浮痛", "腎陰虛兼下焦微熱、腰酸耳鳴"],
+    caution: "含苦寒清火的知母、黃柏，陽虛怕冷或脾胃虛弱容易拉肚子者切勿誤服！",
+    relatedLinks: [
+      { label: "🌿 陰虛質", href: "index.html#T2/T2-03" },
+      { label: "👆 三陰交", href: "acupoints.html#A4/A4-02" }
+    ]
+  },
+  {
+    id: "F-36",
+    kind: "formula",
+    category: "tonic",
+    categoryLabel: "☀️ 補氣養血",
+    nhiType: "健保複方",
+    name: "濟生腎氣丸",
+    alias: "八味地黃丸加牛膝車前（溫腎利水）",
+    property: "溫補腎陽・化氣行水",
+    plainEffect: "長輩與陽虛族最常見！專治「怕冷腰膝冷痛、晚上頻頻起床上廁所（夜尿）、下半身冰冷浮腫」。",
+    composition: "熟地黃、山茱萸、山藥、澤瀉、茯苓、牡丹皮、肉桂、附子、牛膝、車前子",
+    targets: ["陽虛質：畏寒手腳冰涼、腰膝冷痛無力", "腎陽不足型夜尿頻多、排尿無力", "長輩下肢畏寒浮腫、精力衰退保養"],
+    caution: "含溫熱藥材（附子、肉桂）：陰虛口乾舌紅、高血壓控制不佳、孕婦或實熱發炎者忌服！",
+    relatedLinks: [
+      { label: "🌿 陽虛質", href: "index.html#T2/T2-02" },
+      { label: "🗓️ 冬藏腎", href: "index.html#T5/T5-05" }
+    ]
+  },
+
+  // =========================================================================
+  // 四、進階高頻健保單方擴充（+10 味，單方總計 26 味，總計 62 項）
+  // =========================================================================
+  {
+    id: "S-17",
+    kind: "single",
+    category: "pain",
+    categoryLabel: "🦴 筋骨止痛",
+    nhiType: "健保單方",
+    name: "杜仲",
+    alias: "補肝腎強腰膝第一藥",
+    property: "甘、溫｜歸肝、腎經",
+    plainEffect: "專補肝腎強壯筋骨！久坐腰痠無力、長輩膝蓋軟弱或產後腰痠藥袋裡幾乎必備。",
+    composition: "杜仲科植物杜仲之乾燥樹皮（炒杜仲溫補力佳）",
+    targets: ["腎虛腰膝痠軟無力、久坐下背僵痠", "產後腰痠調養、輕度高血壓輔助（配伍使用）"],
+    caution: "性溫補，陰虛火旺（口乾舌紅盜汗）或急性發炎紅腫腰痛者慎用。",
+    relatedLinks: [{ label: "🗓️ 冬藏腎", href: "index.html#T5/T5-05" }]
+  },
+  {
+    id: "S-18",
+    kind: "single",
+    category: "pain",
+    categoryLabel: "🦴 筋骨止痛",
+    nhiType: "健保單方",
+    name: "牛膝",
+    alias: "懷牛膝・引藥下行強腰膝",
+    property: "苦、甘、酸、平｜歸肝、腎經",
+    plainEffect: "既能「引火下行」改善上熱下寒頭脹，又能活血強壯腰膝關節，是傷科與引火方常客。",
+    composition: "莧科植物牛膝之乾燥根（川牛膝偏活血、懷牛膝偏補肝腎）",
+    targets: ["腰膝痠痛、下肢無力、關節循環不佳", "上熱下寒牙齦腫痛、頭重腳輕引血下行"],
+    caution: "【孕婦絕對禁用！】具強烈下行活血之性；月經過多或脾虛易腹瀉者慎用。",
+    relatedLinks: [{ label: "🌿 上熱下寒", href: "index.html#T4/T4-02" }]
+  },
+  {
+    id: "S-19",
+    kind: "single",
+    category: "blood",
+    categoryLabel: "🌸 婦科活血",
+    nhiType: "健保單方",
+    name: "川芎",
+    alias: "血中氣藥・治頭痛第一單方",
+    property: "辛、溫｜歸肝、膽、心包經",
+    plainEffect: "「上行頭目、下行血海」！不管是偏頭痛、感冒頭痛，還是血瘀痛經都極常在藥袋見到它。",
+    composition: "傘形科植物川芎之乾燥根莖",
+    targets: ["偏頭痛、壓力緊縮性頭痛、受風頭痛", "氣滯血瘀經痛、胸脇刺痛與四肢循環差"],
+    caution: "辛溫升散活血，陰虛火旺口乾舌紅、月經過多、孕婦或服抗凝血劑者須慎用。",
+    relatedLinks: [{ label: "👆 太陽穴", href: "acupoints.html#A1/A1-04" }]
+  },
+  {
+    id: "S-20",
+    kind: "single",
+    category: "sleep",
+    categoryLabel: "🌙 失眠安神",
+    nhiType: "健保單方",
+    name: "酸棗仁",
+    alias: "東方睡果（養肝寧心首選）",
+    property: "甘、酸、平｜歸肝、膽、心經",
+    plainEffect: "中醫最溫和有效的助眠單味藥！專門補充肝血、安撫心神，改善淺眠多夢與盜汗。",
+    composition: "鼠李科植物酸棗之乾燥成熟種子（炒酸棗仁偏助眠）",
+    targets: ["虛煩失眠、淺眠多夢易醒、心悸健忘", "體虛夜間盜汗、更年期心神不寧"],
+    caution: "藥性溫和，唯實熱鬱火嚴重（口苦便祕發燒）或痰濕極重者須配伍清熱化濕藥使用。",
+    relatedLinks: [{ label: "👆 神門穴", href: "acupoints.html#A3/A3-03" }]
+  },
+  {
+    id: "S-21",
+    kind: "single",
+    category: "sleep",
+    categoryLabel: "🌙 失眠安神",
+    nhiType: "健保單方",
+    name: "遠志",
+    alias: "交通心腎・益智安神藥",
+    property: "苦、辛、溫｜歸心、腎、肺經",
+    plainEffect: "打通心與腎的溝通橋樑！同時能安神助眠、增強記憶專注力，還有祛痰開竅之效。",
+    composition: "遠志科植物遠志之乾燥根（炙遠志較溫和不刺激胃）",
+    targets: ["心腎不交型失眠、健忘、專注力下降", "胸悶痰多、壓力驚悸不安"],
+    caution: "含有皂苷，少數胃潰瘍或胃食道逆流族群空腹服用可能微覺胃部不適，建議飯後溫服。",
+    relatedLinks: [{ label: "👆 內關穴", href: "acupoints.html#A3/A3-02" }]
+  },
+  {
+    id: "S-22",
+    kind: "single",
+    category: "resp",
+    categoryLabel: "🤧 感冒呼吸",
+    nhiType: "健保單方",
+    name: "板藍根",
+    alias: "清熱利咽解毒名藥",
+    property: "苦、寒｜歸心、胃經",
+    plainEffect: "喉嚨腫痛發炎、病毒性感冒熱證處方中極常加開的清熱涼血利咽單方！",
+    composition: "十字花科植物菘藍之乾燥根",
+    targets: ["急性咽喉腫痛、扁桃腺發炎紅腫", "風熱感冒發熱口乾、上焦實熱毒火"],
+    caution: "大苦大寒！切勿把板藍根當「日常預防感冒茶」天天喝，陽虛胃寒者服用極易腹瀉傷脾。",
+    relatedLinks: [{ label: "👆 合谷穴", href: "acupoints.html#A3/A3-01" }]
+  },
+  {
+    id: "S-23",
+    kind: "single",
+    category: "damp",
+    categoryLabel: "💧 祛濕清熱",
+    nhiType: "健保單方",
+    name: "連翹",
+    alias: "瘡家聖藥（清熱散結消腫）",
+    property: "苦、微寒｜歸肺、心、小腸經",
+    plainEffect: "既清風熱感冒喉痛，更是青春痘膿包、皮膚發炎紅腫處方裡的消腫散結大將！",
+    composition: "木犀科植物連翹之乾燥果實",
+    targets: ["風熱感冒發熱喉痛（銀翹散主藥之一）", "臉部紅腫膿包痘、皮膚癤腫發炎"],
+    caution: "性微寒清散，脾胃虛寒腹瀉或陰虛無實火者不宜長期單獨服用。",
+    relatedLinks: [{ label: "🌿 濕熱質", href: "index.html#T3/T3-02" }]
+  },
+  {
+    id: "S-24",
+    kind: "single",
+    category: "resp",
+    categoryLabel: "🤧 感冒呼吸",
+    nhiType: "健保單方",
+    name: "蒼耳子",
+    alias: "通鼻竅專藥",
+    property: "辛、苦、溫｜歸肺經",
+    plainEffect: "鼻過敏與鼻竇炎處方常客！強效宣通鼻塞、改善流涕與前額鼻淵悶頭痛。",
+    composition: "菊科植物蒼耳之乾燥成熟帶總苞果實（健保濃縮製劑經炮製減毒）",
+    targets: ["過敏性鼻炎嚴重鼻塞、流鼻涕", "鼻竇炎引發之前額與眉心悶脹痛"],
+    caution: "【切勿自行採摘或生煮！】生蒼耳子具肝腎毒性，僅限使用合法炮製之健保處方並依醫師療程服用。",
+    relatedLinks: [{ label: "👆 迎香穴", href: "acupoints.html#A1/A1-03" }]
+  },
+  {
+    id: "S-25",
+    kind: "single",
+    category: "gut",
+    categoryLabel: "🥣 腸胃消化",
+    nhiType: "健保單方",
+    name: "白朮",
+    alias: "補氣健脾第一要藥",
+    property: "苦、甘、溫｜歸脾、胃經",
+    plainEffect: "修復脾胃「抽水幫浦」的核心單方！健脾益氣、燥濕利水止瀉，還能幫氣虛族止虛汗。",
+    composition: "菊科植物白朮之乾燥根莖",
+    targets: ["脾虛濕盛、長期軟便腹瀉、四肢乏力", "胃口差、飯後脹氣嗜睡、氣虛自汗"],
+    caution: "偏溫燥，陰虛口乾舌紅少苔或實熱燥結便祕者不宜過量使用。",
+    relatedLinks: [{ label: "🌿 脾虛濕盛", href: "index.html#T4/T4-05" }]
+  },
+  {
+    id: "S-26",
+    kind: "single",
+    category: "tonic",
+    categoryLabel: "☀️ 補氣養血",
+    nhiType: "健保單方",
+    name: "枸杞子",
+    alias: "平補肝腎明目果",
+    property: "甘、平｜歸肝、腎經",
+    plainEffect: "藥食同源最平和的「滋補肝腎＋護眼明目」單方！螢幕族眼乾疲勞、熬夜腰酸首選。",
+    composition: "茄科植物寧夏枸杞之乾燥成熟果實",
+    targets: ["長時間看螢幕眼睛乾澀、視力疲勞", "肝腎陰血不足引起的頭暈耳鳴、腰膝痠軟"],
+    caution: "偏甘潤，正在感冒發燒、急性發炎腹瀉或痰濕極重者暫時減量；服 Warfarin 抗凝血藥者勿大量食用。",
+    relatedLinks: [{ label: "👆 太陽穴", href: "acupoints.html#A1/A1-04" }]
   }
 ];

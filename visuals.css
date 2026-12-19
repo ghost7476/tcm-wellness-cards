@@ -1445,3 +1445,43 @@ html.dark-mode .ac-caution-pill {
     max-width: 230px;
   }
 }
+
+/* Illustrated Image + Crisp SVG Pin Overlay */
+.ac-img-stage {
+  position: relative;
+  width: 100%;
+  max-width: 264px;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFFDF9;
+}
+
+.ac-img-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ac-pin-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ac-point-label-img {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #9F2418;
+  paint-order: stroke;
+  stroke: #FFFDF9;
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+html.dark-mode .ac-img-stage img {
+  filter: brightness(0.92) contrast(1.03);
+}
