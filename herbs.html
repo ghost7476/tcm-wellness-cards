@@ -62,6 +62,16 @@
     .herb-caution { font-size: 12.4px; color: #9F2F23; background: #FDF3F2; border: 1px solid #E5B4AE; border-radius: 9px; padding: 8px 11px; line-height: 1.5; }
     html.dark-mode .herb-caution { background: rgba(153, 27, 27, 0.28); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.4); }
 
+    .risk-tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .risk-tag { font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px; background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    html.dark-mode .risk-tag { background: rgba(153, 27, 27, 0.45); color: #FECACA; border-color: rgba(248, 113, 113, 0.45); }
+
+    .tox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+    .tox-card { background: #FDF5F4; border: 1px solid #E5B4AE; border-radius: 10px; padding: 10px 12px; font-size: 12.6px; line-height: 1.55; color: var(--text-main); }
+    .tox-card strong { display: block; color: #991B1B; margin-bottom: 4px; font-size: 13px; }
+    html.dark-mode .tox-card { background: rgba(127, 29, 29, 0.22); border-color: rgba(248, 113, 113, 0.35); color: #E2E8F0; }
+    html.dark-mode .tox-card strong { color: #FCA5A5; }
+
     .herb-links { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
     .herb-link-pill { text-decoration: none; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #EEF6F5; color: #1E565E; border: 1px solid #9EC5C7; transition: all 0.14s ease; }
     .herb-link-pill:hover { background: #1E565E; color: #FFFDF9; }
@@ -204,12 +214,82 @@
       </div>
     </details>
 
+    <details class="bag-guide">
+      <summary>
+        <span>☠️ 中藥毒性與四大用藥禁忌速查（有毒須炮製藥材・孕婦禁忌・十八反十九畏・蠶豆症／腎病）</span>
+        <span style="font-size:12px;opacity:0.8;">▾ 展開／收合</span>
+      </summary>
+      <div class="inter-table-wrap">
+        <table class="inter-table">
+          <thead>
+            <tr>
+              <th>具毒性／須控管藥材</th>
+              <th>潛在毒性風險</th>
+              <th>合法安全原則（台灣衛福部規範）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>附子、川烏、草烏</strong></td>
+              <td>含烏頭鹼（心律不整、口舌四肢發麻、血壓驟降）</td>
+              <td>必須經合法炮製減毒並久煎，<strong>嚴禁自行抓生品煮水</strong>；健保科學中藥皆為合規炮製濃縮品，須依醫囑劑量服用。</td>
+            </tr>
+            <tr>
+              <td><strong>蒼耳子</strong></td>
+              <td>生品含毒蛋白，過量具肝腎與神經毒性</td>
+              <td><strong>絕對禁止自行採摘野生蒼耳子煎煮</strong>；須使用經炒製去刺炮製之健保處方，且不宜超量久服。</td>
+            </tr>
+            <tr>
+              <td><strong>半夏、天南星</strong></td>
+              <td>生品對口腔咽喉黏膜具強烈刺激毒性（失聲腫痛）</td>
+              <td>中醫臨床一律使用經生薑／明礬炮製之「薑半夏／法半夏」，絕不生食。</td>
+            </tr>
+            <tr>
+              <td><strong>麻黃、細辛</strong></td>
+              <td>麻黃含麻黃鹼（升血壓心悸失眠）；細辛須嚴控地上部與用量</td>
+              <td>高血壓、心臟病、甲狀腺亢進、攝護腺肥大者須謹慎；細辛僅限合法根部使用且受嚴格限量控管。</td>
+            </tr>
+            <tr>
+              <td><strong>生何首烏</strong></td>
+              <td>生品具瀉下與潛在肝損傷風險（與溫和的夜交藤不同）</td>
+              <td>切勿聽信生髮偏方自行大量長期煮何首烏飲用；肝功能異常者須主動告知醫師。</td>
+            </tr>
+            <tr>
+              <td><strong>馬兜鈴酸禁用藥材</strong><br>（關木通、廣防己、青木香等）</td>
+              <td>不可逆腎小管損傷與泌尿道腫瘤風險</td>
+              <td><strong>台灣衛福部已全面禁用</strong>！合法中醫診所與健保科學中藥皆已改用安全替代品（如川木通、粉防己），切勿購買來路不明草藥偏方。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tox-grid">
+        <div class="tox-card">
+          <strong>🤰 孕婦／哺乳期「禁用與慎用」紅線</strong>
+          活血破瘀類（桃仁、紅花、牛膝、益母草、川芎、丹參、血府逐瘀湯、桂枝茯苓丸、疏經活血湯）、峻下與大熱藥（大黃、附子、肉桂、延胡索、大量薏仁）皆須嚴格避開；懷孕看中醫務必第一時間告知！
+        </div>
+        <div class="tox-card">
+          <strong>⚗️ 古籍配伍禁忌「十八反・十九畏」</strong>
+          特定藥材混用可能產生毒性或互相抵銷藥效，例如：<b>甘草反海藻／甘遂</b>、<b>烏頭反半夏／瓜蔞／貝母</b>、<b>人參畏五靈脂</b>、<b>丁香畏鬱金</b>、<b>肉桂畏赤石脂</b>。切勿自行把不同診所的藥粉或補湯隨意混在一起喝！
+        </div>
+        <div class="tox-card">
+          <strong>🧬 蠶豆症（G6PD 缺乏）避雷清單</strong>
+          蠶豆症族群應主動告知醫師，臨床通常須避開或審慎評估：<b>黃連、金銀花、臘梅花、牛黃、珍珠粉、冰片、樟腦、紫藥水</b>等，以免誘發急性溶血反應。
+        </div>
+        <div class="tox-card">
+          <strong>🏥 慢性腎臟病（CKD）與手術前注意</strong>
+          腎臟病患切忌亂吃來路不明青草藥，並留意濃煎湯藥的高鉀負荷；任何大型手術或拔牙前 <b>1–2 週</b>，請主動停用並告知所有活血補氣中藥（丹參、當歸、川芎、人參等）。
+        </div>
+      </div>
+    </details>
+
     <div id="herbsSection">
       <div class="kind-bar" style="margin-bottom:14px;">
         <div class="kind-pills" role="tablist" aria-label="複方與單方切換">
           <button class="kind-pill active" data-kind="ALL" type="button">全部（62）</button>
           <button class="kind-pill" data-kind="formula" type="button">📦 健保複方（36）</button>
           <button class="kind-pill" data-kind="single" type="button">🌱 健保單方（26）</button>
+          <button class="kind-pill" data-kind="risk" type="button">⚠️ 毒性／紅旗禁忌（16）</button>
         </div>
         <span id="herbCount" class="herb-count"></span>
       </div>
@@ -307,11 +387,15 @@
         }
 
         const items = allHerbs.filter((h) => {
-          if (activeKind !== "ALL" && h.kind !== activeKind) return false;
+          if (activeKind === "risk") {
+            if (!h.riskTags || !h.riskTags.length) return false;
+          } else if (activeKind !== "ALL" && h.kind !== activeKind) {
+            return false;
+          }
           if (activeCat !== "ALL" && h.category !== activeCat) return false;
           if (!q) return true;
           const hay = [
-            h.id, h.nhiType, h.categoryLabel, h.name, h.alias, h.property, h.plainEffect, h.composition, ...(h.targets || []), h.caution
+            h.id, h.nhiType, h.categoryLabel, h.name, h.alias, h.property, h.plainEffect, h.composition, ...(h.targets || []), ...(h.riskTags || []), h.caution
           ].join(" ").toLowerCase();
           return hay.includes(q);
         });
@@ -328,6 +412,9 @@
             const isTarget = hashId && hashId === h.id;
             const targetsHtml = (h.targets || []).map((t) => `<li>${esc(t)}</li>`).join("");
             const linksHtml = (h.relatedLinks || []).map((l) => `<a class="herb-link-pill" href="${esc(l.href)}">${esc(l.label)} →</a>`).join("");
+            const riskHtml = (h.riskTags && h.riskTags.length)
+              ? `<div class="risk-tag-row">${h.riskTags.map((r) => `<span class="risk-tag">${esc(r)}</span>`).join("")}</div>`
+              : "";
             const compLabel = h.kind === "formula" ? "組成藥材：" : "藥材來源：";
 
             return `
@@ -343,6 +430,7 @@
                   <h2 class="herb-name">${esc(h.name)}</h2>
                   ${h.alias ? `<span class="herb-alias">${esc(h.alias)}</span>` : ""}
                 </div>
+                ${riskHtml}
                 <div class="herb-prop">⚖️ 藥性功效：${esc(h.property)}</div>
                 <p class="herb-plain">${esc(h.plainEffect)}</p>
                 <div class="herb-comp"><strong>${compLabel}</strong>${esc(h.composition)}</div>
