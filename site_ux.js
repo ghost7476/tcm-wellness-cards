@@ -42,7 +42,7 @@
     const group = document.createElement("div");
     group.className = "ux-mini-group";
     group.innerHTML = `
-      <button id="uxSearchBtn" class="ux-icon-btn" type="button" title="全站搜尋（體質・穴位・案例）">
+      <button id="uxSearchBtn" class="ux-icon-btn" type="button" title="全站搜尋（體質・穴位・健保中藥・案例）">
         🔍 <span class="ux-kbd">Ctrl K</span>
       </button>
       <button id="uxFontBtn" class="ux-icon-btn" type="button" title="切換標準／大字體">${isLargeFont ? "A-" : "A+"}</button>
@@ -115,6 +115,7 @@
     await Promise.all([
       window.CONSTITUTION_CARDS ? Promise.resolve() : loadScriptOnce("data/constitution_cards.js"),
       window.ACUPOINT_CARDS ? Promise.resolve() : loadScriptOnce("data/acupoint_cards.js"),
+      window.TCM_HERBS_DB ? Promise.resolve() : loadScriptOnce("data/herbs_db.js"),
       window.CASE_CARDS ? Promise.resolve() : loadScriptOnce("data/cases_data.js")
     ]);
 
@@ -137,6 +138,16 @@
         sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
         url: `acupoints.html#${c.group}/${c.id}`,
         haystack: `${c.id} ${c.group} ${c.title} ${c.core} ${c.memory || ""}`.toLowerCase()
+      });
+    });
+    (window.TCM_HERBS_DB || []).forEach((h) => {
+      searchItems.push({
+        type: "herbs",
+        badge: `💊 ${h.nhiType} · ${h.id}`,
+        title: `${h.name}${h.alias ? `（${h.alias}）` : ""}`,
+        sub: h.plainEffect,
+        url: `herbs.html#${h.id}`,
+        haystack: `${h.id} ${h.nhiType} ${h.categoryLabel} ${h.name} ${h.alias || ""} ${h.property} ${h.plainEffect} ${h.composition} ${(h.targets || []).join(" ")}`.toLowerCase()
       });
     });
     (window.CASE_CARDS || []).forEach((s) => {
@@ -163,13 +174,14 @@
     backdropEl.innerHTML = `
       <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="全站搜尋">
         <div class="cmdk-head">
-          <input id="cmdkInput" class="cmdk-input" type="search" placeholder="搜尋體質、穴位、症狀（如：痰濕、失眠、足三里、上熱下寒）..." />
+          <input id="cmdkInput" class="cmdk-input" type="search" placeholder="搜尋體質、穴位、健保中藥（如：葛根湯、逍遙散、延胡索、足三里）..." />
           <button id="cmdkClose" class="cmdk-close" type="button">Esc</button>
         </div>
         <div class="cmdk-filters">
           <button class="cmdk-filter active" data-filter="ALL" type="button">全部</button>
           <button class="cmdk-filter" data-filter="constitution" type="button">🌿 體質調理</button>
           <button class="cmdk-filter" data-filter="acupoints" type="button">👆 日常穴位</button>
+          <button class="cmdk-filter" data-filter="herbs" type="button">💊 健保中藥</button>
           <button class="cmdk-filter" data-filter="cases" type="button">🍵 對症案例</button>
         </div>
         <div id="cmdkList" class="cmdk-list"></div>

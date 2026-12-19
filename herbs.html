@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>健保核可科學中藥速查（複方・單方）｜TCM Wellness Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1E565E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-4" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-4" />
+  <style>
+    .herbs-stage { max-width: 960px; margin: 14px auto 56px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
+    .bag-guide { background: var(--bg-card); border: 1.5px solid #D9CEB8; border-radius: 14px; padding: 13px 16px; }
+    html.dark-mode .bag-guide { background: #1E293B; border-color: #334155; }
+    .bag-guide summary { cursor: pointer; font-weight: 900; font-size: 14px; color: #1E565E; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    html.dark-mode .bag-guide summary { color: #5EEAD4; }
+    .bag-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+    .bag-tip { background: #FAF7F0; border: 1px solid #E5DEC9; border-radius: 10px; padding: 10px 12px; font-size: 12.8px; line-height: 1.55; color: var(--text-main); }
+    html.dark-mode .bag-tip { background: #0F172A; border-color: #334155; }
+    .bag-tip strong { display: block; color: #1E565E; margin-bottom: 3px; }
+    html.dark-mode .bag-tip strong { color: #5EEAD4; }
+
+    .kind-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .kind-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .kind-pill { border: 1.5px solid #CFC4B0; background: var(--bg-card); color: var(--text-sub); font-size: 13px; font-weight: 800; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.14s ease; }
+    .kind-pill.active { background: #1E565E; border-color: #1E565E; color: #FFFDF9; }
+    html.dark-mode .kind-pill { background: #1E293B; border-color: #475569; color: #CBD5E1; }
+    html.dark-mode .kind-pill.active { background: #0D9488; border-color: #0D9488; color: #FFFFFF; }
+    .herb-count { font-size: 13px; color: var(--text-sub); font-weight: 700; }
+
+    .herbs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 14px; }
+    .herb-card { background: var(--bg-card); border: 1.5px solid #DFD7C8; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 5px 18px rgba(43, 38, 32, 0.05); transition: border-color 0.15s ease; }
+    .herb-card.is-target { border-color: #B4711E; box-shadow: 0 0 0 3px rgba(180, 113, 30, 0.22); }
+    html.dark-mode .herb-card { background: #1E293B; border-color: #334155; }
+
+    .herb-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .herb-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .nhi-pill { font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px; background: #1E565E; color: #FFFDF9; }
+    .nhi-pill.single { background: #2F6F4E; }
+    .cat-pill { font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #F5EFE2; color: #5C5346; border: 1px solid #DDD4C3; }
+    html.dark-mode .cat-pill { background: #0F172A; color: #CBD5E1; border-color: #475569; }
+    .herb-id { font-size: 11.5px; font-weight: 800; color: var(--text-kana); }
+
+    .herb-name-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .herb-name { font-size: 20px; font-weight: 900; color: var(--text-main); }
+    .herb-alias { font-size: 12.5px; font-weight: 700; color: var(--text-sub); }
+    .herb-prop { font-size: 12.5px; font-weight: 800; color: #1E565E; background: #EEF6F5; border-left: 3.5px solid #1E565E; padding: 4px 10px; border-radius: 6px; }
+    html.dark-mode .herb-prop { background: rgba(30, 86, 94, 0.32); color: #99F6E4; border-left-color: #2DD4BF; }
+
+    .herb-plain { font-size: 13.8px; font-weight: 700; color: var(--text-main); line-height: 1.55; }
+    .herb-comp { font-size: 12.8px; color: var(--text-sub); background: #FAF7F0; border: 1px dashed #DDD4C3; border-radius: 8px; padding: 7px 10px; line-height: 1.5; }
+    html.dark-mode .herb-comp { background: #0F172A; border-color: #475569; color: #CBD5E1; }
+
+    .herb-targets { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-main); }
+    .herb-targets li::before { content: "✓ "; color: #2F6F4E; font-weight: 900; }
+    html.dark-mode .herb-targets li::before { color: #34D399; }
+
+    .herb-caution { font-size: 12.4px; color: #9F2F23; background: #FDF3F2; border: 1px solid #E5B4AE; border-radius: 9px; padding: 8px 11px; line-height: 1.5; }
+    html.dark-mode .herb-caution { background: rgba(153, 27, 27, 0.28); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.4); }
+
+    .herb-links { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .herb-link-pill { text-decoration: none; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #EEF6F5; color: #1E565E; border: 1px solid #9EC5C7; transition: all 0.14s ease; }
+    .herb-link-pill:hover { background: #1E565E; color: #FFFDF9; }
+    html.dark-mode .herb-link-pill { background: rgba(30, 86, 94, 0.35); color: #99F6E4; border-color: rgba(45, 212, 191, 0.35); }
+
+    @media (max-width: 720px) {
+      .herbs-stage { padding: 0 10px; gap: 12px; }
+      .herbs-grid { grid-template-columns: 1fr; }
+      .herb-card { padding: 14px 13px; }
+      .herb-name { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="健保中藥工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🌿 體質調理</a>
+          <a class="nav-link-btn" href="acupoints.html">👆 日常穴位</a>
+          <a class="nav-link-btn active-page" href="herbs.html">💊 健保中藥</a>
+          <a class="nav-link-btn" href="cases.html">🍵 對症案例</a>
+          <a class="nav-link-btn" href="reference.html">🧭 自測與時辰</a>
+        </div>
+        <div class="toolbar-actions">
+          <input id="herbSearch" class="search-input" type="search" placeholder="輸入藥袋上的藥名或症狀（如：葛根湯、逍遙散、延胡索、失眠）..." aria-label="搜尋健保科學中藥" />
+          <button id="printBtn" class="tool-btn" type="button" onclick="window.print()">🖨 列印 / PDF</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="中藥功效分類">
+        <span class="species-row-label">💊 功效分類：</span>
+        <button class="level-tab active" data-cat="ALL" type="button">全部功效</button>
+        <button class="level-tab" data-cat="resp" type="button">🤧 感冒呼吸</button>
+        <button class="level-tab" data-cat="gut" type="button">🥣 腸胃消化</button>
+        <button class="level-tab" data-cat="mood" type="button">💆 疏肝壓力</button>
+        <button class="level-tab" data-cat="sleep" type="button">🌙 失眠安神</button>
+        <button class="level-tab" data-cat="tonic" type="button">☀️ 補氣養血</button>
+        <button class="level-tab" data-cat="damp" type="button">💧 祛濕清熱</button>
+        <button class="level-tab" data-cat="blood" type="button">🌸 婦科活血</button>
+        <button class="level-tab" data-cat="pain" type="button">🦴 筋骨止痛</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>💊 <strong>健保核可科學中藥用藥說明：</strong>本頁整理台灣健保常見濃縮中藥（複方／單方），協助民眾看懂藥袋與了解藥效方向；<strong>切勿自行停藥、增減劑量或抓藥服用</strong>。若懷孕、哺乳、肝腎異常或同時服用西藥（特別是抗凝血劑、降血壓／降血糖藥），請務必告知醫師與藥師。</span>
+  </div>
+
+  <main class="herbs-stage">
+    <details class="bag-guide">
+      <summary>
+        <span>🧾 看懂中醫藥袋與科學中藥 4 大常識（點擊展開）</span>
+        <span style="font-size:12px;opacity:0.8;">▾ 展開／收合</span>
+      </summary>
+      <div class="bag-guide-grid">
+        <div class="bag-tip">
+          <strong>1️⃣ 複方主架構 ＋ 單方微調</strong>
+          中醫師常開 1–2 個「複方」當作核心骨架，再加 2–4 味「單方」針對你的個別症狀（如加海螵蛸制胃酸、加延胡索止痛）精準微調。
+        </div>
+        <div class="bag-tip">
+          <strong>2️⃣ 溫開水配服，忌濃茶冰飲</strong>
+          科學中藥請以溫開水配服；服藥前後 1 小時避開濃茶、咖啡、牛奶、冰飲與葡萄柚，以免影響吸收或減弱藥效。
+        </div>
+        <div class="bag-tip">
+          <strong>3️⃣ 中西藥至少間隔 1–2 小時</strong>
+          若同時有吃西藥（高血壓、糖尿病、甲狀腺、抗凝血劑等），請與中藥錯開 1–2 小時以上，並主動把西藥藥單給中醫師看！
+        </div>
+        <div class="bag-tip">
+          <strong>4️⃣ 感冒或經期改變請回診調整</strong>
+          原本吃調理補益藥（如玉屏風散、補中益氣湯），若中途突然感冒發燒或拉肚子，建議先暫停並詢問原診所是否調整處方。
+        </div>
+      </div>
+    </details>
+
+    <div class="kind-bar">
+      <div class="kind-pills" role="tablist" aria-label="複方與單方切換">
+        <button class="kind-pill active" data-kind="ALL" type="button">全部（40）</button>
+        <button class="kind-pill" data-kind="formula" type="button">📦 健保複方（24）</button>
+        <button class="kind-pill" data-kind="single" type="button">🌱 健保單方（16）</button>
+      </div>
+      <span id="herbCount" class="herb-count"></span>
+    </div>
+
+    <section id="herbsGrid" class="herbs-grid"></section>
+  </main>
+
+  <script src="data/herbs_db.js?v=20261219-4"></script>
+  <script src="site_ux.js?v=20261219-4"></script>
+  <script>
+    (() => {
+      const allHerbs = window.TCM_HERBS_DB || [];
+      const gridEl = document.getElementById("herbsGrid");
+      const countEl = document.getElementById("herbCount");
+      const searchEl = document.getElementById("herbSearch");
+      const catTabs = document.querySelectorAll(".level-tab");
+      const kindPills = document.querySelectorAll(".kind-pill");
+
+      let activeKind = "ALL";
+      let activeCat = "ALL";
+      let query = "";
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        const q = query.trim().toLowerCase();
+        const hashId = window.location.hash.replace(/^#/, "");
+
+        const items = allHerbs.filter((h) => {
+          if (activeKind !== "ALL" && h.kind !== activeKind) return false;
+          if (activeCat !== "ALL" && h.category !== activeCat) return false;
+          if (!q) return true;
+          const hay = [
+            h.id,
+            h.nhiType,
+            h.categoryLabel,
+            h.name,
+            h.alias,
+            h.property,
+            h.plainEffect,
+            h.composition,
+            ...(h.targets || []),
+            h.caution
+          ]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+
+        countEl.textContent = `顯示 ${items.length} / ${allHerbs.length} 項健保科學中藥`;
+
+        if (!items.length) {
+          gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">找不到符合「${esc(query)}」的健保中藥，試試看輸入藥名關鍵字（如：逍遙、葛根、茯苓、失眠、胃脹）。</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = items
+          .map((h) => {
+            const isTarget = hashId && hashId === h.id;
+            const targetsHtml = (h.targets || []).map((t) => `<li>${esc(t)}</li>`).join("");
+            const linksHtml = (h.relatedLinks || [])
+              .map((l) => `<a class="herb-link-pill" href="${esc(l.href)}">${esc(l.label)} →</a>`)
+              .join("");
+            const compLabel = h.kind === "formula" ? "組成藥材：" : "藥材來源：";
+
+            return `
+              <article class="herb-card ${isTarget ? "is-target" : ""}" id="${esc(h.id)}">
+                <div class="herb-head">
+                  <div class="herb-badges">
+                    <span class="nhi-pill ${h.kind === "single" ? "single" : ""}">${esc(h.nhiType)}</span>
+                    <span class="cat-pill">${esc(h.categoryLabel)}</span>
+                  </div>
+                  <span class="herb-id">${esc(h.id)}</span>
+                </div>
+                <div class="herb-name-row">
+                  <h2 class="herb-name">${esc(h.name)}</h2>
+                  ${h.alias ? `<span class="herb-alias">${esc(h.alias)}</span>` : ""}
+                </div>
+                <div class="herb-prop">⚖️ 藥性功效：${esc(h.property)}</div>
+                <p class="herb-plain">${esc(h.plainEffect)}</p>
+                <div class="herb-comp"><strong>${compLabel}</strong>${esc(h.composition)}</div>
+                <ul class="herb-targets">${targetsHtml}</ul>
+                <div class="herb-caution">⚠️ <strong>用藥提醒：</strong>${esc(h.caution)}</div>
+                ${linksHtml ? `<div class="herb-links">${linksHtml}</div>` : ""}
+              </article>
+            `;
+          })
+          .join("");
+
+        if (hashId) {
+          const targetEl = document.getElementById(hashId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      kindPills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeKind = btn.dataset.kind;
+          kindPills.forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      catTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          catTabs.forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      searchEl.addEventListener("input", () => {
+        query = searchEl.value;
+        render();
+      });
+
+      window.addEventListener("hashchange", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
