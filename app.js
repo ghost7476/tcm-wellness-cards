@@ -386,8 +386,11 @@
 
     const hasTabs = Boolean(vc && combinedTabs.length > 0);
     const slotBarHtml = visual && vc && visual.slots ? vc.renderSlotBar(visual.slots) : "";
+    const acupointMap = window.TCM_ACUPOINT_MAPS ? window.TCM_ACUPOINT_MAPS[card.id] : null;
+    const acupointMapHtml = acupointMap && vc && vc.renderAcupointMap ? vc.renderAcupointMap(acupointMap) : "";
 
     const mindmapContentHtml = `
+      ${acupointMapHtml}
       ${renderVisualDiagram(card.diagram)}
       <div class="mindmap-wrapper">
         <svg class="mindmap-svg" aria-hidden="true"></svg>

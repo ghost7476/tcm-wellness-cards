@@ -906,6 +906,203 @@
     `;
   }
 
+  /**
+   * 9. 穴位定位極簡 SVG 示意圖（Minimalist Acupoint Locator）
+   */
+  const BODY_TEMPLATES = {
+    head_top: `
+      <!-- 頭頂正面／俯視極簡輪廓 -->
+      <ellipse cx="130" cy="78" rx="46" ry="56" class="ac-body-fill" />
+      <path d="M84 68 C74 68, 72 88, 84 88" class="ac-line" />
+      <path d="M176 68 C186 68, 188 88, 176 88" class="ac-line" />
+      <path d="M122 23 Q130 16 138 23" class="ac-line-soft" />
+      <line x1="78" y1="78" x2="182" y2="78" class="ac-guide" />
+      <line x1="130" y1="16" x2="130" y2="140" class="ac-guide" />
+      <text x="64" y="81" text-anchor="end" class="ac-lm">左耳尖</text>
+      <text x="196" y="81" text-anchor="start" class="ac-lm">右耳尖</text>
+      <text x="130" y="14" text-anchor="middle" class="ac-lm">前額中線</text>
+    `,
+    head_back: `
+      <!-- 後腦勺與後頸極簡輪廓 -->
+      <path d="M84 68 C84 26, 176 26, 176 68 C176 86, 166 96, 158 104 L162 144 L98 144 L102 104 C94 96, 84 86, 84 68 Z" class="ac-body-fill" />
+      <path d="M84 66 C74 68, 74 88, 86 90" class="ac-line" />
+      <path d="M176 66 C186 68, 186 88, 174 90" class="ac-line" />
+      <!-- 枕骨下緣與兩條大筋 -->
+      <path d="M96 92 Q130 100 164 92" class="ac-guide" />
+      <path d="M118 96 L114 142 M142 96 L146 142" class="ac-line-soft" />
+      <text x="130" y="138" text-anchor="middle" class="ac-lm">後頸兩大筋</text>
+      <text x="72" y="81" text-anchor="end" class="ac-lm">耳垂</text>
+      <text x="188" y="81" text-anchor="start" class="ac-lm">耳後乳突</text>
+    `,
+    face_front: `
+      <!-- 正面臉部極簡輪廓 -->
+      <path d="M84 56 C84 22, 176 22, 176 56 C176 106, 154 136, 130 138 C106 136, 84 106, 84 56 Z" class="ac-body-fill" />
+      <!-- 眉毛 -->
+      <path d="M98 60 Q110 54 122 59" class="ac-line" />
+      <path d="M138 59 Q150 54 162 60" class="ac-line" />
+      <!-- 眼睛 -->
+      <path d="M101 71 Q111 66 120 71 Q111 75 101 71 Z" class="ac-line-soft" />
+      <path d="M140 71 Q149 66 159 71 Q149 75 140 71 Z" class="ac-line-soft" />
+      <!-- 鼻子與法令紋 -->
+      <path d="M130 64 L130 92 M122 95 Q130 99 138 95" class="ac-line" />
+      <path d="M117 94 Q112 106 114 116 M143 94 Q148 106 146 116" class="ac-guide" />
+      <!-- 嘴唇 -->
+      <path d="M118 114 Q130 120 142 114" class="ac-line-soft" />
+    `,
+    torso_front: `
+      <!-- 胸腹正面極簡輪廓 -->
+      <path d="M74 26 L98 18 L162 18 L186 26 L176 78 L172 142 L88 142 L84 78 Z" class="ac-body-fill" />
+      <!-- 任脈正中線 -->
+      <line x1="130" y1="20" x2="130" y2="140" class="ac-guide" />
+      <!-- 兩乳參考線 -->
+      <line x1="94" y1="48" x2="166" y2="48" class="ac-guide" />
+      <circle cx="102" cy="48" r="2.6" class="ac-lm-dot" />
+      <circle cx="158" cy="48" r="2.6" class="ac-lm-dot" />
+      <!-- 胸骨下端(劍突) -->
+      <path d="M114 60 L130 66 L146 60" class="ac-line-soft" />
+      <!-- 肚臍 -->
+      <circle cx="130" cy="100" r="4" class="ac-line" fill="none" />
+      <text x="190" y="51" text-anchor="start" class="ac-lm">兩乳連線</text>
+      <text x="190" y="103" text-anchor="start" class="ac-lm">肚臍(神闕)</text>
+    `,
+    hand_back: `
+      <!-- 手背與五指極簡輪廓 -->
+      <path d="M98 142 L94 94 L68 78 C62 74, 66 64, 74 68 L98 80 L102 32 C102 24, 112 24, 112 32 L114 70 L122 24 C122 16, 132 16, 132 24 L132 70 L142 28 C142 20, 152 20, 152 28 L148 74 L160 44 C162 36, 171 39, 169 47 L158 98 L152 142 Z" class="ac-body-fill" />
+      <!-- 第一、二、三掌骨參考線 -->
+      <line x1="78" y1="76" x2="106" y2="122" class="ac-guide" />
+      <line x1="108" y1="68" x2="114" y2="124" class="ac-guide" />
+      <line x1="127" y1="68" x2="128" y2="124" class="ac-guide" />
+      <text x="64" y="60" text-anchor="end" class="ac-lm">大拇指</text>
+      <text x="106" y="18" text-anchor="middle" class="ac-lm">食指</text>
+      <text x="130" y="13" text-anchor="middle" class="ac-lm">中指</text>
+    `,
+    forearm_inner: `
+      <!-- 前臂掌側與手掌極簡輪廓 -->
+      <path d="M104 146 L100 84 L86 58 C82 50, 90 45, 95 52 L106 66 L108 26 C108 18, 117 18, 117 26 L119 56 L124 20 C124 12, 134 12, 134 20 L135 56 L142 24 C142 16, 151 16, 151 24 L149 60 L158 36 C160 28, 168 31, 166 39 L158 84 L152 146 Z" class="ac-body-fill" />
+      <!-- 腕橫紋與兩條肌腱 -->
+      <path d="M100 84 Q129 88 158 84" class="ac-line" />
+      <line x1="124" y1="86" x2="124" y2="142" class="ac-guide" />
+      <line x1="134" y1="86" x2="134" y2="142" class="ac-guide" />
+      <text x="92" y="88" text-anchor="end" class="ac-lm">腕橫紋</text>
+      <text x="166" y="42" text-anchor="start" class="ac-lm">小指側</text>
+      <text x="80" y="54" text-anchor="end" class="ac-lm">拇指側</text>
+    `,
+    arm_outer: `
+      <!-- 屈肘與前臂外側極簡輪廓 -->
+      <path d="M52 38 L86 38 L94 90 L184 90 L196 82 C202 80, 206 88, 198 94 L184 116 L76 116 C62 116, 52 106, 52 92 Z" class="ac-body-fill" />
+      <!-- 肘橫紋與腕橫紋 -->
+      <path d="M94 90 L70 108" class="ac-guide" />
+      <line x1="168" y1="90" x2="168" y2="116" class="ac-guide" />
+      <text x="68" y="30" text-anchor="middle" class="ac-lm">上臂</text>
+      <text x="106" y="82" text-anchor="middle" class="ac-lm">肘彎橫紋</text>
+      <text x="172" y="82" text-anchor="middle" class="ac-lm">腕橫紋</text>
+    `,
+    leg_outer: `
+      <!-- 小腿前外側與膝蓋極簡輪廓 -->
+      <path d="M96 16 L154 16 L158 46 C164 56, 162 70, 154 84 L148 128 L168 142 L110 144 L112 126 L102 68 C94 54, 94 34, 96 16 Z" class="ac-body-fill" />
+      <!-- 膝蓋骨與脛骨前緣 -->
+      <ellipse cx="146" cy="40" rx="10" ry="12" class="ac-line-soft" />
+      <line x1="142" y1="54" x2="136" y2="128" class="ac-guide" />
+      <circle cx="136" cy="128" r="4.5" class="ac-line-soft" />
+      <text x="166" y="44" text-anchor="start" class="ac-lm">外膝眼</text>
+      <text x="156" y="132" text-anchor="start" class="ac-lm">外踝尖</text>
+      <text x="90" y="92" text-anchor="end" class="ac-lm">小腿外側</text>
+    `,
+    leg_inner: `
+      <!-- 膝蓋至內踝小腿內側極簡輪廓 -->
+      <path d="M98 14 L156 14 L152 48 L156 76 L146 128 L162 144 L106 144 L108 124 L102 68 L98 14 Z" class="ac-body-fill" />
+      <!-- 膝蓋內側與脛骨內側緣 -->
+      <path d="M104 42 Q128 48 152 42" class="ac-line-soft" />
+      <line x1="126" y1="48" x2="126" y2="126" class="ac-guide" />
+      <circle cx="128" cy="126" r="5" class="ac-line" fill="none" />
+      <text x="162" y="45" text-anchor="start" class="ac-lm">膝關節</text>
+      <text x="160" y="130" text-anchor="start" class="ac-lm">內踝尖</text>
+      <text x="92" y="90" text-anchor="end" class="ac-lm">脛骨後緣</text>
+    `,
+    foot_top: `
+      <!-- 足背與五趾極簡輪廓 -->
+      <path d="M100 144 L96 74 C94 42, 102 22, 112 22 C121 22, 123 42, 121 58 C124 30, 134 26, 137 40 L138 60 C142 36, 151 36, 151 54 L150 66 C155 46, 163 48, 162 64 L160 76 C166 60, 173 64, 170 80 L162 118 L152 144 Z" class="ac-body-fill" />
+      <!-- 第一、二跖骨交會 -->
+      <line x1="112" y1="54" x2="122" y2="112" class="ac-guide" />
+      <line x1="131" y1="56" x2="127" y2="112" class="ac-guide" />
+      <text x="92" y="34" text-anchor="end" class="ac-lm">大腳趾</text>
+      <text x="148" y="28" text-anchor="start" class="ac-lm">二腳趾</text>
+    `,
+    foot_sole: `
+      <!-- 足底極簡輪廓 -->
+      <path d="M106 132 C100 112, 104 92, 98 68 C94 46, 104 22, 124 22 C146 22, 162 40, 158 66 C154 88, 152 108, 148 130 C144 144, 112 146, 106 132 Z" class="ac-body-fill" />
+      <!-- 足底人字紋與前1/3線 -->
+      <path d="M108 52 Q128 64 148 54" class="ac-line-soft" />
+      <path d="M128 60 L124 88 M128 60 L136 86" class="ac-guide" />
+      <line x1="88" y1="60" x2="170" y2="60" class="ac-guide" />
+      <text x="174" y="63" text-anchor="start" class="ac-lm">前 1/3 凹窩</text>
+      <text x="128" y="16" text-anchor="middle" class="ac-lm">捲趾足底</text>
+    `
+  };
+
+  function renderAcupointMap(mapData) {
+    if (!mapData || !BODY_TEMPLATES[mapData.template]) return "";
+
+    const points = Array.isArray(mapData.points) ? mapData.points : [];
+    const pointsSvg = points
+      .map((pt) => {
+        const lx = pt.labelX ?? pt.x + 22;
+        const ly = pt.labelY ?? pt.y - 10;
+        const anchor = pt.anchor || (lx >= pt.x ? "start" : "end");
+        return `
+          <circle cx="${pt.x}" cy="${pt.y}" r="11" class="ac-pulse" />
+          <circle cx="${pt.x}" cy="${pt.y}" r="5.2" class="ac-dot" />
+          <circle cx="${pt.x}" cy="${pt.y}" r="2" fill="#FFFDF9" />
+          ${
+            pt.label
+              ? `<line x1="${pt.x}" y1="${pt.y}" x2="${lx}" y2="${ly}" class="ac-callout-line" />
+                 <text x="${anchor === "start" ? lx + 3 : anchor === "end" ? lx - 3 : lx}" y="${ly + 3.5}" text-anchor="${anchor}" class="ac-point-label">${escapeHtml(
+                   pt.label
+                 )}</text>`
+              : ""
+          }
+        `;
+      })
+      .join("");
+
+    const measureSvg = mapData.measure
+      ? `
+        <line x1="${mapData.measure.x1}" y1="${mapData.measure.y1}" x2="${mapData.measure.x2}" y2="${mapData.measure.y2}" class="ac-measure-line" />
+        <text x="${mapData.measure.tx}" y="${mapData.measure.ty}" text-anchor="${mapData.measure.anchor || "start"}" class="ac-measure-text">${escapeHtml(
+          mapData.measure.text
+        )}</text>
+      `
+      : "";
+
+    const warningHtml = mapData.caution
+      ? `<div class="ac-caution-pill">⚠️ ${escapeHtml(mapData.caution)}</div>`
+      : "";
+
+    return `
+      <section class="acupoint-locator-box" aria-label="穴位定位極簡 SVG 示意圖">
+        <div class="ac-svg-col">
+          <svg viewBox="0 0 260 156" role="img" aria-label="${escapeHtml(mapData.title || "穴位定位圖")}">
+            ${BODY_TEMPLATES[mapData.template]}
+            ${measureSvg}
+            ${pointsSvg}
+          </svg>
+        </div>
+        <div class="ac-info-col">
+          <div class="ac-info-head">
+            <span class="ac-info-badge">📍 極簡取穴定位圖</span>
+            <span class="ac-meridian-pill">${escapeHtml(mapData.meridian || "")}</span>
+          </div>
+          <div class="ac-info-rows">
+            <div class="ac-info-row"><strong>🦴 基準定位：</strong><span>${escapeHtml(mapData.landmark || "")}</span></div>
+            <div class="ac-info-row"><strong>📏 同身寸尺：</strong><span>${escapeHtml(mapData.cun || "")}</span></div>
+            <div class="ac-info-row"><strong>👆 施力要訣：</strong><span>${escapeHtml(mapData.technique || "")}</span></div>
+          </div>
+          ${warningHtml}
+        </div>
+      </section>
+    `;
+  }
+
   function renderTabPanel(tab, helpers) {
     if (!tab) return "";
     if (tab.type === "matrix") return renderMatrix(tab.data, helpers);
@@ -928,6 +1125,7 @@
     renderArrows,
     renderAccent,
     renderClinicalPanel,
+    renderAcupointMap,
     renderTabPanel
   };
 })();
