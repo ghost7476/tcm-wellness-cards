@@ -1037,6 +1037,31 @@
       <line x1="88" y1="60" x2="170" y2="60" class="ac-guide" />
       <text x="174" y="63" text-anchor="start" class="ac-lm">前 1/3 凹窩</text>
       <text x="128" y="16" text-anchor="middle" class="ac-lm">捲趾足底</text>
+    `,
+    shoulder_back: `
+      <!-- 後頸與雙肩背面極簡輪廓 -->
+      <path d="M108 24 L152 24 L154 58 L206 74 C216 78, 220 92, 218 112 L212 142 L48 142 L42 112 C40 92, 44 78, 54 74 L106 58 Z" class="ac-body-fill" />
+      <!-- 脊椎中線與大椎、肩峰參考點 -->
+      <line x1="130" y1="24" x2="130" y2="140" class="ac-guide" />
+      <circle cx="130" cy="64" r="3.2" class="ac-lm-dot" />
+      <circle cx="56" cy="80" r="3" class="ac-lm-dot" />
+      <circle cx="204" cy="80" r="3" class="ac-lm-dot" />
+      <line x1="56" y1="80" x2="204" y2="80" class="ac-guide" />
+      <text x="130" y="54" text-anchor="middle" class="ac-lm">大椎</text>
+      <text x="44" y="72" text-anchor="end" class="ac-lm">左肩峰</text>
+      <text x="216" y="72" text-anchor="start" class="ac-lm">右肩峰</text>
+    `,
+    ear_pinna: `
+      <!-- 外耳廓與三角窩極簡輪廓 -->
+      <path d="M104 34 C122 14, 166 18, 174 52 C180 78, 164 114, 146 134 C132 146, 110 144, 106 126 C104 114, 112 106, 108 92 C102 74, 92 50, 104 34 Z" class="ac-body-fill" />
+      <!-- 內耳輪與三角窩 -->
+      <path d="M114 44 C128 28, 158 32, 162 56 C164 76, 152 102, 138 118" class="ac-line-soft" />
+      <!-- 對耳輪上下腳分叉形成三角窩 -->
+      <path d="M124 88 C134 78, 144 68, 146 56 M146 56 L124 44 M146 56 L118 62" class="ac-line" />
+      <polygon points="122,46 144,56 120,62" fill="rgba(30,86,94,0.12)" stroke="#7D7264" stroke-width="1" stroke-dasharray="2 2" />
+      <text x="182" y="56" text-anchor="start" class="ac-lm">耳輪</text>
+      <text x="90" y="56" text-anchor="end" class="ac-lm">三角窩</text>
+      <text x="154" y="138" text-anchor="start" class="ac-lm">耳垂</text>
     `
   };
 

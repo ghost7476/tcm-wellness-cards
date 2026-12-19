@@ -287,5 +287,41 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "深按患側手背出酸脹感，同時極緩慢小幅左右轉頭",
     caution: "伴手臂電擊麻木無力須立即就醫；勿硬扳發炎脖子",
     points: [{ x: 119, y: 80, label: "落枕穴", labelX: 170, labelY: 82, anchor: "start" }]
+  },
+  "A1-06": {
+    template: "shoulder_back",
+    title: "肩井穴定位示意圖",
+    meridian: "足少陽膽經・肩頸解緊要穴",
+    landmark: "大椎（後頸最凸骨）與肩峰（肩外側骨端）連線正中點",
+    cun: "對側手搭肩最高處，一捏最厚最痠的上斜方肌中點",
+    technique: "五指溫和拿捏揉提 2–3 分鐘（熱敷後效果更佳）",
+    caution: "孕婦絕對禁止按壓肩井！切忌手肘重壓防頭暈",
+    points: [
+      { x: 93, y: 72, label: "左肩井", labelX: 66, labelY: 42, anchor: "end" },
+      { x: 167, y: 72, label: "右肩井", labelX: 194, labelY: 42, anchor: "start" }
+    ]
+  },
+  "A5-03": {
+    template: "hand_back",
+    title: "腰痛點定位示意圖（一手兩穴）",
+    meridian: "手背經外奇穴・遠端解閃腰",
+    landmark: "手背二三掌骨間＆四五掌骨間，腕橫紋與指根中點凹陷",
+    cun: "順食中指縫與無名小指縫往手腕推至骨交會凹窩",
+    technique: "拇指深按兩點至強烈酸脹，同時極緩慢小幅活動腰部",
+    caution: "伴坐骨神經放射麻痛或腳掌無力須立即就醫",
+    points: [
+      { x: 120, y: 98, label: "腰痛點(內)", labelX: 70, labelY: 112, anchor: "end" },
+      { x: 146, y: 98, label: "腰痛點(外)", labelX: 186, labelY: 112, anchor: "start" }
+    ]
+  },
+  "A5-04": {
+    template: "ear_pinna",
+    title: "耳神門定位示意圖",
+    meridian: "耳穴全息系統・鎮靜止痛第一點",
+    landmark: "外耳廓上方「三角窩」內，偏向後上方 1/3 處",
+    cun: "食指放進耳朵上方小三角凹槽，拇指置耳背對捏",
+    technique: "睡前放慢節奏輕柔對捏揉按 1–2 分鐘至耳朵微熱",
+    caution: "指甲修平整勿刮破耳皮防軟骨膜炎；孕婦勿久貼耳豆",
+    points: [{ x: 132, y: 54, label: "耳神門", labelX: 176, labelY: 34, anchor: "start" }]
   }
 };
