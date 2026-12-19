@@ -1,5 +1,5 @@
 // TCM Wellness & Acupressure Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "tcm-wellness-cards-pwa-v20261219-6";
+const CACHE_NAME = "tcm-wellness-cards-pwa-v20261219-7";
 
 const CORE_ASSETS = [
   "./",
@@ -24,12 +24,18 @@ const CORE_ASSETS = [
   "./data/visuals_overlay.js",
   "./data/cases_data.js",
   "./data/reference_db.js",
+  "./images/body_head_top.jpg",
   "./images/body_face_front.jpg",
   "./images/body_head_back.jpg",
+  "./images/body_ear_pinna.jpg",
   "./images/body_torso_front.jpg",
   "./images/body_hand_back.jpg",
   "./images/body_forearm_inner.jpg",
-  "./images/body_arm_outer.jpg"
+  "./images/body_arm_outer.jpg",
+  "./images/body_leg_outer.jpg",
+  "./images/body_leg_inner.jpg",
+  "./images/body_foot_top.jpg",
+  "./images/body_foot_sole.jpg"
 ];
 
 self.addEventListener("install", (event) => {

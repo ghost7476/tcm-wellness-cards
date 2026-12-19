@@ -1066,13 +1066,19 @@
   };
 
   const TEMPLATE_IMAGES = {
+    head_top: "images/body_head_top.jpg",
     face_front: "images/body_face_front.jpg",
     head_back: "images/body_head_back.jpg",
     shoulder_back: "images/body_head_back.jpg",
+    ear_pinna: "images/body_ear_pinna.jpg",
     torso_front: "images/body_torso_front.jpg",
     hand_back: "images/body_hand_back.jpg",
     forearm_inner: "images/body_forearm_inner.jpg",
-    arm_outer: "images/body_arm_outer.jpg"
+    arm_outer: "images/body_arm_outer.jpg",
+    leg_outer: "images/body_leg_outer.jpg",
+    leg_inner: "images/body_leg_inner.jpg",
+    foot_top: "images/body_foot_top.jpg",
+    foot_sole: "images/body_foot_sole.jpg"
   };
 
   function renderAcupointMap(mapData) {

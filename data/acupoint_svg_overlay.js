@@ -9,7 +9,8 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "雙拇指按耳尖，中指頭頂合攏即得",
     technique: "中指指腹輕緩點揉 1–2 分鐘，或輕叩 30 下",
     caution: "高血壓急性期禁溫灸與重擊；嬰兒鹵門未閉禁按",
-    points: [{ x: 130, y: 78, label: "百會穴", labelX: 162, labelY: 50, anchor: "start" }]
+    points: [{ x: 130, y: 78, label: "百會穴", labelX: 162, labelY: 50, anchor: "start" }],
+    imgPoints: [{ x: 200, y: 168, label: "百會穴", labelX: 292, labelY: 118, anchor: "start" }]
   },
   "A1-02": {
     template: "head_back",
@@ -224,6 +225,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "拇指深按點揉 3–5 分鐘至酸麻脹；氣陽虛宜溫敷",
     caution: "飯後 30 分鐘內勿重壓；勿敲打至皮膚瘀青",
     points: [{ x: 126, y: 74, label: "足三里", labelX: 164, labelY: 74, anchor: "start" }],
+    imgPoints: [{ x: 196, y: 116, label: "足三里", labelX: 276, labelY: 116, anchor: "start" }],
     measure: { x1: 150, y1: 48, x2: 150, y2: 74, tx: 156, ty: 63, text: "下 3 寸(四指)" }
   },
   "A4-02": {
@@ -235,6 +237,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "晚間或睡前貼緊脛骨後緣輕緩點揉 3 分鐘",
     caution: "孕婦絕對禁止按壓與艾灸三陰交！經量過大期暫停",
     points: [{ x: 122, y: 98, label: "三陰交", labelX: 82, labelY: 102, anchor: "end" }],
+    imgPoints: [{ x: 206, y: 198, label: "三陰交", labelX: 278, labelY: 198, anchor: "start" }],
     measure: { x1: 138, y1: 98, x2: 138, y2: 124, tx: 144, ty: 114, text: "上 3 寸(四指)" }
   },
   "A4-03": {
@@ -246,6 +249,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "拇指由太衝往腳趾縫方向順推 30–50 下洩肝火",
     caution: "痛風急性發作紅腫或孕期避免強刺激足背",
     points: [{ x: 123, y: 94, label: "太衝穴", labelX: 74, labelY: 96, anchor: "end" }],
+    imgPoints: [{ x: 184, y: 116, label: "太衝穴", labelX: 104, labelY: 116, anchor: "end" }],
     measure: { x1: 123, y1: 86, x2: 121, y2: 64, tx: 146, ty: 78, text: "↑ 往趾縫順推" }
   },
   "A4-04": {
@@ -256,7 +260,8 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "拇指沿脛骨內邊往上滑，卡住滑不動的凹窩",
     technique: "拇指抵凹窩點揉 3–5 分鐘，順向下刮至三陰交",
     caution: "心腎性水腫伴喘或單腳突發紅腫劇痛須立即就醫",
-    points: [{ x: 122, y: 58, label: "陰陵泉", labelX: 82, labelY: 58, anchor: "end" }]
+    points: [{ x: 122, y: 58, label: "陰陵泉", labelX: 82, labelY: 58, anchor: "end" }],
+    imgPoints: [{ x: 198, y: 102, label: "陰陵泉", labelX: 276, labelY: 102, anchor: "start" }]
   },
   "A4-05": {
     template: "foot_sole",
@@ -266,7 +271,8 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "五趾向下彎，前掌肉墊後方最明顯凹窩",
     technique: "睡前 40°C 溫泡腳擦乾後，用勞宮掌心搓熱 50 下",
     caution: "糖尿病足嚴防燙傷（水溫 ≤ 40°C）；孕婦忌重壓",
-    points: [{ x: 128, y: 60, label: "湧泉穴", labelX: 84, labelY: 76, anchor: "end" }]
+    points: [{ x: 128, y: 60, label: "湧泉穴", labelX: 84, labelY: 76, anchor: "end" }],
+    imgPoints: [{ x: 196, y: 116, label: "湧泉穴", labelX: 284, labelY: 116, anchor: "start" }]
   },
   "A4-06": {
     template: "leg_outer",
@@ -277,6 +283,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "指關節或掌根深沉點揉 3–5 分鐘，配溫陳皮水",
     caution: "靜脈曲張嚴重團塊處避開，勿敲打至紅腫瘀青",
     points: [{ x: 118, y: 92, label: "豐隆穴", labelX: 164, labelY: 96, anchor: "start" }],
+    imgPoints: [{ x: 206, y: 162, label: "豐隆穴", labelX: 282, labelY: 164, anchor: "start" }],
     measure: { x1: 146, y1: 48, x2: 140, y2: 124, tx: 158, ty: 114, text: "膝踝正中點" }
   },
   "A4-07": {
@@ -288,6 +295,7 @@ window.TCM_ACUPOINT_MAPS = {
     technique: "雙拇指順時針溫揉 3 分鐘，或空心掌輕拍 30 下",
     caution: "孕婦、經血量過大或服抗凝血藥者勿強力活血按壓",
     points: [{ x: 122, y: 26, label: "血海穴", labelX: 80, labelY: 26, anchor: "end" }],
+    imgPoints: [{ x: 198, y: 42, label: "血海穴", labelX: 276, labelY: 42, anchor: "start" }],
     measure: { x1: 136, y1: 26, x2: 136, y2: 42, tx: 144, ty: 36, text: "膝上 2 寸" }
   },
 
@@ -362,6 +370,7 @@ window.TCM_ACUPOINT_MAPS = {
     cun: "食指放進耳朵上方小三角凹槽，拇指置耳背對捏",
     technique: "睡前放慢節奏輕柔對捏揉按 1–2 分鐘至耳朵微熱",
     caution: "指甲修平整勿刮破耳皮防軟骨膜炎；孕婦勿久貼耳豆",
-    points: [{ x: 132, y: 54, label: "耳神門", labelX: 176, labelY: 34, anchor: "start" }]
+    points: [{ x: 132, y: 54, label: "耳神門", labelX: 176, labelY: 34, anchor: "start" }],
+    imgPoints: [{ x: 196, y: 92, label: "耳神門", labelX: 286, labelY: 72, anchor: "start" }]
   }
 };
