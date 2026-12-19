@@ -90,6 +90,79 @@
     });
   }
 
+  // Mobile Dynamic Compact Toolbar (<= 760px):
+  // 1. Collapses .toolbar-actions behind a compact "🔍 工具" button by default on mobile
+  // 2. Auto-shrinks .species-filter-row when scrolling down, restores when scrolling back near top
+  const appToolbar = document.querySelector(".app-toolbar");
+  const pageNavGroup = document.querySelector(".page-nav-group");
+  if (appToolbar && pageNavGroup && toolbarActions) {
+    const mobileToggleBtn = document.createElement("button");
+    mobileToggleBtn.id = "mobileToolsToggle";
+    mobileToggleBtn.className = "mobile-tools-toggle";
+    mobileToggleBtn.type = "button";
+    mobileToggleBtn.setAttribute("aria-expanded", "false");
+    mobileToggleBtn.title = "展開／收合搜尋、深色模式與匯出工具";
+    mobileToggleBtn.textContent = "🔍 工具";
+
+    // Wrap pageNavGroup and mobileToggleBtn in a single flex row on mobile
+    const navBarRow = document.createElement("div");
+    navBarRow.className = "mobile-nav-header-row";
+    pageNavGroup.parentNode.insertBefore(navBarRow, pageNavGroup);
+    navBarRow.appendChild(pageNavGroup);
+    navBarRow.appendChild(mobileToggleBtn);
+
+    let toolsOpen = false;
+    function setToolsOpen(open) {
+      toolsOpen = open;
+      appToolbar.classList.toggle("mobile-tools-open", toolsOpen);
+      mobileToggleBtn.setAttribute("aria-expanded", toolsOpen ? "true" : "false");
+      mobileToggleBtn.textContent = toolsOpen ? "✕ 收合" : "🔍 工具";
+      if (toolsOpen) {
+        appToolbar.classList.remove("mobile-scrolled");
+      }
+    }
+
+    mobileToggleBtn.addEventListener("click", () => {
+      setToolsOpen(!toolsOpen);
+    });
+
+    let lastY = window.scrollY || 0;
+    let ticking = false;
+    function handleScroll() {
+      ticking = false;
+      if (window.innerWidth > 760) {
+        appToolbar.classList.remove("mobile-scrolled");
+        return;
+      }
+      const y = window.scrollY || 0;
+      if (toolsOpen) {
+        // Auto-collapse expanded tools drawer if user scrolls down noticeably
+        if (y - lastY > 60 && y > 100) {
+          setToolsOpen(false);
+        }
+        lastY = y;
+        return;
+      }
+      if (y > 48 && y >= lastY) {
+        appToolbar.classList.add("mobile-scrolled");
+      } else if (y < 24 || lastY - y > 36) {
+        appToolbar.classList.remove("mobile-scrolled");
+      }
+      lastY = y;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(handleScroll);
+        }
+      },
+      { passive: true }
+    );
+  }
+
   // Global Command Palette (Ctrl+K)
   let indexBuilt = false;
   let searchItems = [];
