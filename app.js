@@ -8,18 +8,20 @@
   const STORAGE_KEY = `tcm_cards_state_${mode}_v1`;
   const VALID_GROUPS =
     mode === "acupoints"
-      ? ["ALL", "A1", "A2", "A3", "A4"]
-      : ["ALL", "T1", "T2", "T3", "T4"];
+      ? ["ALL", "A1", "A2", "A3", "A4", "A5"]
+      : ["ALL", "T1", "T2", "T3", "T4", "T5"];
 
   const GROUP_LABELS = {
     T1: "🌿 平和基礎",
     T2: "☀️ 虛證補益",
     T3: "🔥 實證疏泄",
     T4: "🍃 特稟與兼夾",
+    T5: "🗓️ 四季五臟",
     A1: "💆 頭面頸肩",
     A2: "🫁 胸腹軀幹",
     A3: "✋ 上肢手部",
-    A4: "🦵 下肢足部"
+    A4: "🦵 下肢足部",
+    A5: "✨ 速效奇穴"
   };
 
   const state = {
