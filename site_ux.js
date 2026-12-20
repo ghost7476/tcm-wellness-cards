@@ -189,6 +189,7 @@
       window.CONSTITUTION_CARDS ? Promise.resolve() : loadScriptOnce("data/constitution_cards.js"),
       window.ACUPOINT_CARDS ? Promise.resolve() : loadScriptOnce("data/acupoint_cards.js"),
       window.TCM_HERBS_DB ? Promise.resolve() : loadScriptOnce("data/herbs_db.js"),
+      window.TCM_TEA_RECIPES ? Promise.resolve() : loadScriptOnce("data/tea_recipes.js"),
       window.CASE_CARDS ? Promise.resolve() : loadScriptOnce("data/cases_data.js")
     ]);
 
@@ -220,7 +221,17 @@
         title: `${h.name}${h.alias ? `（${h.alias}）` : ""}`,
         sub: h.plainEffect,
         url: `herbs.html#${h.id}`,
-        haystack: `${h.id} ${h.nhiType} ${h.categoryLabel} ${h.name} ${h.alias || ""} ${h.property} ${h.plainEffect} ${h.composition} ${(h.targets || []).join(" ")}`.toLowerCase()
+        haystack: `${h.id} ${h.nhiType} ${h.categoryLabel} ${h.name} ${h.alias || ""} ${h.property} ${h.plainEffect} ${h.composition} ${(h.targets || []).join(" ")} ${(h.riskTags || []).join(" ")}`.toLowerCase()
+      });
+    });
+    (window.TCM_TEA_RECIPES || []).forEach((t) => {
+      searchItems.push({
+        type: "herbs",
+        badge: `🍵 漢方茶飲 · ${t.id}`,
+        title: t.name,
+        sub: `${t.bestFor}｜${t.ingredients}`,
+        url: `herbs.html#${t.id}`,
+        haystack: `${t.id} ${t.categoryLabel} ${t.name} ${t.bestFor} ${t.ingredients} ${t.method} ${t.caution}`.toLowerCase()
       });
     });
     (window.CASE_CARDS || []).forEach((s) => {

@@ -12,7 +12,10 @@ window.TCM_SELF_CHECK = {
     { id: "q9", text: "上半身常嘴破長痘咽乾，但下半身手腳冰涼（吃補上火、喝涼腹瀉）", weights: { "T4-02": 3 } },
     { id: "q10", text: "一緊張、開會或生氣就立刻胃脹氣、腹痛想跑廁所", weights: { "T4-03": 3, "T3-04": 1 } },
     { id: "q11", text: "冬天或冷氣房容易腰膝冷痛，熱敷小腹或腰部會覺得特別舒服", weights: { "T2-02": 2 } },
-    { id: "q12", text: "吃飽飯特別容易犯睏，常覺得四肢沒力氣、動不動就感冒", weights: { "T2-01": 2, "T3-01": 1 } }
+    { id: "q12", text: "吃飽飯特別容易犯睏，常覺得四肢沒力氣、動不動就感冒", weights: { "T2-01": 2, "T3-01": 1 } },
+    { id: "q13", text: "面色淡白或萎黃、蹲下站起易頭暈眼花、嘴唇指甲偏淡且易多夢", weights: { "T2-04": 3 } },
+    { id: "q14", text: "熬夜過勞後又極度疲累沒電、又口乾咽燥心煩淺眠（吃燥補就嘴破）", weights: { "T4-04": 3, "T2-01": 1, "T2-03": 1 } },
+    { id: "q15", text: "吃不多卻容易早晨眼皮浮腫、傍晚小腿腫脹、舌邊齒痕極深且大便軟爛", weights: { "T4-05": 3, "T3-01": 1 } }
   ],
   profiles: {
     "T1-01": {
@@ -50,6 +53,16 @@ window.TCM_SELF_CHECK = {
       acupoints: [
         { label: "👆 三陰交", href: "acupoints.html#A4/A4-02" },
         { label: "👆 神門穴", href: "acupoints.html#A3/A3-03" }
+      ]
+    },
+    "T2-04": {
+      id: "T2-04",
+      name: "血虛質（營血虧虛）",
+      href: "index.html#T2/T2-04",
+      summary: "營血濡養不足，重點在「健脾生血＋23:00 前熟睡養肝血」，日常多吃紅棗、黑芝麻、菠菜與優質蛋白。",
+      acupoints: [
+        { label: "👆 血海穴", href: "acupoints.html#A4/A4-07" },
+        { label: "👆 三陰交", href: "acupoints.html#A4/A4-02" }
       ]
     },
     "T3-01": {
@@ -120,6 +133,26 @@ window.TCM_SELF_CHECK = {
       acupoints: [
         { label: "👆 內關穴", href: "acupoints.html#A3/A3-02" },
         { label: "👆 太衝穴", href: "acupoints.html#A4/A4-03" }
+      ]
+    },
+    "T4-04": {
+      id: "T4-04",
+      name: "氣陰兩虛（過勞耗津）",
+      href: "index.html#T4/T4-04",
+      summary: "沒電又缺水、忌燥補！適合西洋參＋麥門冬＋山藥銀耳「益氣生津清補」，搭配午休與溫和散步。",
+      acupoints: [
+        { label: "👆 足三里", href: "acupoints.html#A4/A4-01" },
+        { label: "👆 三陰交", href: "acupoints.html#A4/A4-02" }
+      ]
+    },
+    "T4-05": {
+      id: "T4-05",
+      name: "脾虛濕盛（幫浦無力水腫）",
+      href: "index.html#T4/T4-05",
+      summary: "治水先健脾土！多喝溫熱四神湯與陳皮炒薏仁水，嚴格戒冰飲與生菜沙拉，配合微汗有氧。",
+      acupoints: [
+        { label: "👆 足三里", href: "acupoints.html#A4/A4-01" },
+        { label: "👆 陰陵泉", href: "acupoints.html#A4/A4-04" }
       ]
     }
   }
