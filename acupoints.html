@@ -12,13 +12,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261219-10" />
   <link rel="stylesheet" href="visuals.css?v=20261219-10" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-10" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="穴位圖卡工具列">
-    <div class="toolbar-inner">
-      <div class="toolbar-row-top">
-        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
           <a class="nav-link-btn" href="https://vicatlas.cc/" title="回到心智圖學習基地首頁">🏠 首頁</a>
           <a class="nav-link-btn" href="index.html">🌿 體質調理</a>
           <a class="nav-link-btn active-page" href="acupoints.html">👆 日常穴位</a>
@@ -26,7 +26,17 @@
           <a class="nav-link-btn" href="cases.html">🍵 對症案例</a>
           <a class="nav-link-btn" href="reference.html">🧭 自測與時辰</a>
         </div>
-
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="穴位部位篩選">
+        <span class="species-row-label">👆 身體部位：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部（28）</button>
+        <button class="level-tab" data-level="A1" type="button">💆 頭面頸肩</button>
+        <button class="level-tab" data-level="A2" type="button">🫁 胸腹軀幹</button>
+        <button class="level-tab" data-level="A3" type="button">✋ 上肢手部</button>
+        <button class="level-tab" data-level="A4" type="button">🦵 下肢足部</button>
+        <button class="level-tab" data-level="A5" type="button">✨ 速效奇穴</button>
+      </div>
         <div class="toolbar-actions">
           <input id="searchInput" class="search-input" type="search" placeholder="搜尋穴位、部位、不適（如：足三里、胃脹、失眠）..." aria-label="搜尋穴位圖卡" />
           <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
@@ -59,16 +69,6 @@
           <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
         </div>
       </div>
-
-      <div class="species-filter-row" role="tablist" aria-label="穴位部位篩選">
-        <span class="species-row-label">👆 身體部位：</span>
-        <button class="level-tab active" data-level="ALL" type="button">全部（28）</button>
-        <button class="level-tab" data-level="A1" type="button">💆 頭面頸肩</button>
-        <button class="level-tab" data-level="A2" type="button">🫁 胸腹軀幹</button>
-        <button class="level-tab" data-level="A3" type="button">✋ 上肢手部</button>
-        <button class="level-tab" data-level="A4" type="button">🦵 下肢足部</button>
-        <button class="level-tab" data-level="A5" type="button">✨ 速效奇穴</button>
-      </div>
     </div>
   </nav>
 
@@ -91,6 +91,6 @@
   <script src="data/visuals_overlay.js?v=20261219-10"></script>
   <script src="visuals.js?v=20261219-10"></script>
   <script src="app.js?v=20261219-10"></script>
-  <script src="site_ux.js?v=20261219-10"></script>
+  <script src="site_ux.js?v=20261221-100"></script>
 </body>
 </html>

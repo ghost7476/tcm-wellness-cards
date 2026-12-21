@@ -1,5 +1,5 @@
 // TCM Wellness & Acupressure Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "tcm-wellness-cards-pwa-v20261219-10";
+const CACHE_NAME = "tcm-wellness-cards-pwa-v20261221-100";
 
 const CORE_ASSETS = [
   "./",
