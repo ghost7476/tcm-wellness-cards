@@ -232,7 +232,7 @@
         badge: `🌿 體質 · ${c.id}`,
         title: c.title,
         sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
-        url: `index.html#${c.group}/${c.id}`,
+        url: `constitution.html#${c.group}/${c.id}`,
         haystack: `${c.id} ${c.group} ${c.title} ${c.core} ${c.memory || ""}`.toLowerCase()
       });
     });

@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // 體質調理圖卡已移到 constitution.html；舊書籤與分享連結（index.html#T1/T1-01）自動轉過去
+    if (/^#(ALL|T[1-5])(\/|\?|$)/.test(location.hash)) {
+      location.replace("constitution.html" + location.search + location.hash);
+    }
+  </script>
   <title>中醫九大體質調理心智圖卡｜TCM Wellness Cards</title>
+  <meta name="description" content="用中醫體質分類看懂日常飲食起居、穴位按摩與健保科中。收錄 26 張體質調理卡、28 張日常穴位卡、62 筆健保中藥與體質自測。" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#1E565E" />
@@ -11,85 +18,54 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="visuals.css?v=20261219-10" />
   <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
+  <link rel="stylesheet" href="home.css?v=20261223-1" />
 </head>
-<body>
-  <nav class="app-toolbar" aria-label="中醫養生圖卡工具列">
+<body class="home-page">
+  <nav class="app-toolbar" aria-label="中醫養生心智圖首頁工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
         <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
-          <a class="nav-link-btn" href="https://vicatlas.cc/" title="回到心智圖學習基地首頁">🏠 首頁</a>
-          <a class="nav-link-btn active-page" href="index.html">🌿 體質調理</a>
+          <a class="nav-link-btn" href="constitution.html">🌿 體質調理</a>
           <a class="nav-link-btn" href="acupoints.html">👆 日常穴位</a>
           <a class="nav-link-btn" href="herbs.html">💊 健保中藥</a>
           <a class="nav-link-btn" href="cases.html">🍵 對症案例</a>
           <a class="nav-link-btn" href="reference.html">🧭 自測與時辰</a>
         </div>
       </div>
-      <div class="toolbar-sub-row">
-        <div class="species-filter-row" role="tablist" aria-label="體質分類篩選">
-        <span class="species-row-label">🌿 體質分類：</span>
-        <button class="level-tab active" data-level="ALL" type="button">全部（26）</button>
-        <button class="level-tab" data-level="T1" type="button">🌿 平和基礎</button>
-        <button class="level-tab" data-level="T2" type="button">☀️ 虛證補益</button>
-        <button class="level-tab" data-level="T3" type="button">🔥 實證疏泄</button>
-        <button class="level-tab" data-level="T4" type="button">🍃 特稟與兼夾</button>
-        <button class="level-tab" data-level="T5" type="button">🗓️ 四季五臟</button>
-      </div>
-        <div class="toolbar-actions">
-          <input id="searchInput" class="search-input" type="search" placeholder="搜尋體質、舌象、食療（如：痰濕、齒痕、失眠）..." aria-label="搜尋體質圖卡" />
-          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
-          <div class="export-group">
-            <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出 PNG</button>
-            <div id="exportMenu" class="export-menu" role="menu">
-              <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟自測遮罩：將匯出空白記憶卡</div>
-              <button class="export-menu-item" data-export-mode="current" type="button">
-                <span>🖼️ 只匯出目前視圖</span>
-                <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="full" type="button">
-                <span>📚 匯出完整圖卡</span>
-                <span class="export-menu-sub">展開心智圖＋全部視覺分頁直式拼圖</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="story" type="button">
-                <span>📱 社群養生限動卡（9:16）</span>
-                <span class="export-menu-sub">1080×1920 IG / Threads 精選卡</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="anki-card" type="button">
-                <span>🃏 匯出本卡 Anki (.tsv)</span>
-                <span class="export-menu-sub">單卡調理重點匯入 Anki 牌組</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="anki-level" type="button">
-                <span>🗂 匯出本分類 Anki (.tsv)</span>
-                <span class="export-menu-sub">匯出目前篩選分類全部重點</span>
-              </button>
-            </div>
-          </div>
-          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
-        </div>
-      </div>
+      <div class="toolbar-sub-row"><div class="toolbar-actions"></div></div>
     </div>
   </nav>
 
-  <div class="med-disclaimer-bar" role="note">
-    <span>🌿 <strong>中醫九大體質＋常見兼夾調理圖鑑：</strong>本網站依中醫體質分類與日常保健觀念整理，協助自我覺察與飲食起居微調，<strong>不可取代合格中醫師四診辨證與治療</strong>；慢性病、孕期或急性不適請先諮詢醫師。</span>
-  </div>
+  <main class="home">
+    <header class="home-head">
+      <h1>中醫體質與養生心智圖</h1>
+      <p>辨識體質、按對穴位、看懂飲食宜忌與四季調養，讓日常保養更有依據。</p>
+    </header>
 
-  <div class="card-nav-strip">
-    <button id="prevBtn" class="nav-btn" type="button">← 上一張</button>
-    <select id="cardSelect" class="nav-select" aria-label="選擇體質圖卡"></select>
-    <button id="nextBtn" class="nav-btn" type="button">下一張 →</button>
-  </div>
+    <div class="home-top">
+      <section class="home-feature" id="homeFeature" aria-label="今日精選體質卡" aria-live="polite"></section>
+      <section class="home-next" id="homeNext" aria-labelledby="homeNextTitle"></section>
+    </div>
 
-  <main class="stage" id="cardStage"></main>
+    <section class="home-block" aria-labelledby="homeGridTitle">
+      <h2 id="homeGridTitle">體質與節氣分類</h2>
+      <ol class="home-grid" id="homeGrid"></ol>
+    </section>
 
-  <script>window.APP_MODE = "constitution";</script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <section class="home-block" aria-labelledby="homeToolsTitle">
+      <h2 id="homeToolsTitle">其他單元</h2>
+      <ul class="home-tools">
+        <li><a href="acupoints.html"><b>👆</b><span><strong>日常穴位</strong>28 張常見保健穴位定位與按壓圖解</span></a></li>
+        <li><a href="herbs.html"><b>💊</b><span><strong>健保中藥</strong>62 種常見科學中藥方劑與適用體質速查</span></a></li>
+        <li><a href="cases.html"><b>🍵</b><span><strong>對症案例</strong>8 則失眠、過敏、腸胃與疲勞調理情境</span></a></li>
+        <li><a href="reference.html"><b>🧭</b><span><strong>自測與時辰</strong>九大體質快速自測、子午流注與茶飲速查</span></a></li>
+      </ul>
+    </section>
+  </main>
+
   <script src="data/constitution_cards.js?v=20261219-10"></script>
-  <script src="data/visuals_overlay.js?v=20261219-10"></script>
-  <script src="visuals.js?v=20261219-10"></script>
-  <script src="app.js?v=20261219-10"></script>
-  <script src="site_ux.js?v=20261221-100"></script>
+  <script src="home.js?v=20261223-1"></script>
+  <script src="site_ux.js?v=20261223-1"></script>
 </body>
 </html>
