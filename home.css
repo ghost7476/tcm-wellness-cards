@@ -203,7 +203,7 @@
 
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 12px;
   list-style: none;
@@ -312,6 +312,7 @@ html.dark-mode .home .theme-T2 { --theme-primary: #FCD34D; }
 html.dark-mode .home .theme-T3 { --theme-primary: #FCA5A5; }
 html.dark-mode .home .theme-T4 { --theme-primary: #5EEAD4; }
 html.dark-mode .home .theme-T5 { --theme-primary: #C4B5FD; }
+html.dark-mode .home .theme-T6 { --theme-primary: #93C5FD; }
 
 html.dark-mode .home-meta b,
 html.dark-mode .home-btn.is-main,

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     // 體質調理圖卡已移到 constitution.html；舊書籤與分享連結（index.html#T1/T1-01）自動轉過去
-    if (/^#(ALL|T[1-5])(\/|\?|$)/.test(location.hash)) {
+    if (/^#(ALL|T[1-6])(\/|\?|$)/.test(location.hash)) {
       location.replace("constitution.html" + location.search + location.hash);
     }
   </script>
   <title>中醫九大體質調理心智圖卡｜TCM Wellness Cards</title>
-  <meta name="description" content="用中醫體質分類看懂日常飲食起居、穴位按摩與健保科中。收錄 26 張體質調理卡、28 張日常穴位卡、62 筆健保中藥與體質自測。" />
+  <meta name="description" content="用中醫體質分類看懂日常飲食起居、穴位按摩、健保科中與銀髮慢病防癌養護。收錄 37 張體質調理與銀髮養護卡、28 張日常穴位卡、62 筆健保中藥與體質自測。" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#1E565E" />
@@ -21,9 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
+  <link rel="stylesheet" href="styles.css?v=20261228-1" />
   <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
-  <link rel="stylesheet" href="home.css?v=20261223-1" />
+  <link rel="stylesheet" href="home.css?v=20261228-1" />
 </head>
 <body class="home-page">
   <nav class="app-toolbar" aria-label="中醫養生心智圖首頁工具列">
@@ -62,14 +62,14 @@
       <ul class="home-tools">
         <li><a href="acupoints.html"><b>👆</b><span><strong>日常穴位</strong>28 張常見保健穴位定位與按壓圖解</span></a></li>
         <li><a href="herbs.html"><b>💊</b><span><strong>健保中藥</strong>62 種常見科學中藥方劑與適用體質速查</span></a></li>
-        <li><a href="cases.html"><b>🍵</b><span><strong>對症案例</strong>8 則失眠、過敏、腸胃與疲勞調理情境</span></a></li>
+        <li><a href="cases.html"><b>🍵</b><span><strong>對症案例</strong>11 則失眠、過敏、腸胃、疲勞與銀髮慢病照護情境</span></a></li>
         <li><a href="reference.html"><b>🧭</b><span><strong>自測與時辰</strong>九大體質快速自測、子午流注與茶飲速查</span></a></li>
       </ul>
     </section>
   </main>
 
-  <script src="data/constitution_cards.js?v=20261219-10"></script>
-  <script src="home.js?v=20261223-1"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="data/constitution_cards.js?v=20261228-1"></script>
+  <script src="home.js?v=20261228-1"></script>
+  <script src="site_ux.js?v=20261228-1"></script>
 </body>
 </html>

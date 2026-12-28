@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
+  <link rel="stylesheet" href="styles.css?v=20261228-1" />
   <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
   <style>
     .scenario-stage { max-width: 920px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
@@ -67,11 +67,12 @@
       <div class="toolbar-sub-row">
         <div class="species-filter-row" role="tablist" aria-label="生活情境篩選">
         <span class="species-row-label">🍵 生活情境：</span>
-        <button class="level-tab active" data-cat="ALL" type="button">全部案例（8）</button>
+        <button class="level-tab active" data-cat="ALL" type="button">全部案例（11）</button>
         <button class="level-tab" data-cat="office" type="button">💻 上班族久坐</button>
         <button class="level-tab" data-cat="sleep" type="button">🌙 熬夜與壓力</button>
         <button class="level-tab" data-cat="gut" type="button">🥣 飲食與腸胃</button>
         <button class="level-tab" data-cat="season" type="button">🌸 換季與婦科</button>
+        <button class="level-tab" data-cat="elderly" type="button">🧓 銀髮與慢病</button>
       </div>
         <div class="toolbar-actions">
           <input id="caseSearch" class="search-input" type="search" placeholder="搜尋症狀（失眠、肩頸、胃脹、經痛...）" aria-label="搜尋調理案例" />
@@ -93,8 +94,8 @@
     <div id="caseList" style="display:flex;flex-direction:column;gap:14px;"></div>
   </main>
 
-  <script src="data/cases_data.js?v=20261219-10"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="data/cases_data.js?v=20261228-1"></script>
+  <script src="site_ux.js?v=20261228-1"></script>
   <script>
     (() => {
       const listEl = document.getElementById("caseList");

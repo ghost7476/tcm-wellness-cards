@@ -59,6 +59,12 @@
   --theme-border: #B39CC9;
   --theme-hl: rgba(94, 70, 122, 0.2);
 }
+.theme-T6 {
+  --theme-primary: #2E5A88;
+  --theme-soft: #EEF4FA;
+  --theme-border: #8FB2D4;
+  --theme-hl: rgba(46, 90, 136, 0.2);
+}
 
 /* Level Themes */
 .theme-N5 {

@@ -5,7 +5,8 @@
     { id: "T2", icon: "☀️", label: "虛證補益", count: 4, first: "T2-01", hint: "氣虛、陽虛、陰虛、血虛的辨識與溫補" },
     { id: "T3", icon: "🔥", label: "實證疏泄", count: 4, first: "T3-01", hint: "痰濕、濕熱、氣鬱、血瘀的化濕疏肝" },
     { id: "T4", icon: "🍃", label: "特稟與兼夾", count: 5, first: "T4-01", hint: "過敏特稟質與常見寒熱錯雜、虛實兼夾" },
-    { id: "T5", icon: "🗓️", label: "四季五臟", count: 5, first: "T5-01", hint: "春夏秋冬節氣調養與肝心脾肺腎保養" }
+    { id: "T5", icon: "🗓️", label: "四季五臟", count: 5, first: "T5-01", hint: "春夏秋冬節氣調養與肝心脾肺腎保養" },
+    { id: "T6", icon: "🧓", label: "銀髮慢病防癌", count: 11, first: "T6-01", hint: "長輩常見癌症輔助減毒與三高、腎病、骨肌、失智養護" }
   ];
 
   const GROUP_MAP = Object.fromEntries(GROUPS.map((g) => [g.id, g]));
