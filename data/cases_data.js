@@ -191,13 +191,14 @@ window.CASE_CARDS = [
     summary: "化療期腸胃黏膜最脆弱，此時猛灌生菜精力湯易感染腹瀉，硬喝油膩十全大補又會加重噁心脹氣與上火；應改用「止嘔開胃＋軟嫩熟食高蛋白＋告知醫師核對中藥」。",
     steps: [
       "1️⃣ 止嘔開胃第一槍：飯前輕柔按壓雙手腕內側【內關穴】2–3 分鐘和胃止嘔，搭配【足三里】提振脾胃消化力（避開腹部開刀傷口與瘀青處）。",
-      "2️⃣ 改吃「溫熱熟軟高蛋白」：改為少量多餐，首選蒸蛋、山藥蓮子粥配去刺蒸魚、豆腐泥、溫涼銀耳湯；白血球偏低時絕對避開生菜沙拉、未削皮水果與生魚片。",
+      "2️⃣ 改吃「溫熱熟軟高蛋白」：改為少量多餐，首選蒸蛋、山藥蓮子粥配去刺蒸魚、豆腐泥、溫涼銀耳湯；素食長輩可用嫩豆腐、濾渣無糖豆漿、毛豆泥（全素）或全熟蒸蛋、殺菌密封無糖優格（蛋奶素）；白血球偏低時絕對避開生菜沙拉、未削皮水果、生蛋與生魚片。",
       "3️⃣ 先問腫瘤科醫師：請勿擅自給秘方草藥或高劑量當歸／丹參／十全大補；可帶著西藥清單洽詢合格中醫腫瘤輔助門診開立減毒處方。",
       "4️⃣ 急症紅旗立刻回診：若出現發燒 ≥ 38°C、寒顫、嚴重嘔吐腹瀉脫水或異常出血，務必立刻送急診評估！"
     ],
     links: [
       { label: "🧓 看癌症四階段配合矩陣", href: "constitution.html#T6/T6-01?tab=matrix", kind: "visual" },
       { label: "🧓 看大腸癌養護圖卡", href: "constitution.html#T6/T6-02", kind: "primary" },
+      { label: "🥗 全素／蛋奶素對照表", href: "constitution.html#T6/T6-12?tab=matrix", kind: "visual" },
       { label: "👆 看內關穴", href: "acupoints.html#A3/A3-02", kind: "secondary" },
       { label: "👆 看足三里穴", href: "acupoints.html#A4/A4-01", kind: "secondary" }
     ]
@@ -213,7 +214,7 @@ window.CASE_CARDS = [
     verdict: "核心風險：高鈉燥熱升壓升糖 ＋ 糖尿病足低溫燙傷高危！（三項全 NG）",
     summary: "薑母鴨含高鈉、酒氣與燥熱藥材，易讓高血壓飆升與血糖不穩；而糖尿病長輩末梢神經感覺遲鈍，熱水泡腳與暖暖包直接貼腳底是臨床最常見的嚴重燙傷潰瘍原因！",
     steps: [
-      "1️⃣ 換掉高鈉藥膳鍋：改煮清淡溫熱「蘿蔔香菇豆腐雞湯」或「鮮魚蔬菜清湯」，以少量薑片與蔥段提味，湯汁少喝避免高鈉，吃飯維持「水→菜→肉蛋白→全穀澱粉」順序。",
+      "1️⃣ 換掉高鈉藥膳鍋：改煮清淡溫熱「蘿蔔香菇豆腐雞湯」或「鮮魚蔬菜清湯」（素食版用鮮毛豆、嫩豆腐、香菇與薑片清燉，避開高鈉素料與炸豆皮），湯汁少喝避免高鈉，吃飯維持「水→菜→蛋白→全穀澱粉」順序。",
       "2️⃣ 嚴守糖友護足底線：洗腳水務必由家人用溫度計或手肘確認「≤ 38°C」，快速溫洗擦乾趾縫即可；嚴禁暖暖包直接貼腳底或長時間高溫泡腳，改穿寬鬆保暖毛襪睡覺。",
       "3️⃣ 安全溫和替代法：平時可輕揉【太衝穴】（平穩放鬆）與【足三里】，早晨堅持「起床慢三拍」並披外套戴毛帽再離開被窩。",
       "4️⃣ 穩壓穩糖鐵律：絕不可因喝了花茶覺得暖和舒服就自行停掉血壓藥或血糖藥；出現胸悶冷汗、嘴歪手無力或手抖冒冷汗（低血糖）立刻處理就醫。"
@@ -221,6 +222,7 @@ window.CASE_CARDS = [
     links: [
       { label: "🧓 看高血壓穩壓圖卡", href: "constitution.html#T6/T6-06?tab=venn", kind: "visual" },
       { label: "🧓 看糖尿病消渴護足卡", href: "constitution.html#T6/T6-07", kind: "primary" },
+      { label: "🥗 全素／蛋奶素對照表", href: "constitution.html#T6/T6-12?tab=matrix", kind: "visual" },
       { label: "🌿 看泡腳安全紅線卡", href: "constitution.html#T1/T1-05", kind: "secondary" }
     ]
   },
@@ -243,6 +245,7 @@ window.CASE_CARDS = [
     links: [
       { label: "🚨 看慢病中西藥禁忌紅燈表", href: "constitution.html#T6/T6-09?tab=matrix", kind: "visual" },
       { label: "🧓 看退化關節與肌少症卡", href: "constitution.html#T6/T6-10", kind: "primary" },
+      { label: "🥗 全素／蛋奶素對照表", href: "constitution.html#T6/T6-12?tab=matrix", kind: "visual" },
       { label: "💊 查健保中藥交互作用", href: "herbs.html", kind: "secondary" }
     ]
   }

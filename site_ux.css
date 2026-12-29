@@ -169,6 +169,18 @@ html.dark-mode .mistake-box {
   border-color: #7F1D1D;
 }
 
+html.dark-mode .mistake-box .callout-title {
+  color: #FCA5A5;
+}
+
+html.dark-mode .memory-box .callout-title {
+  color: #5EEAD4;
+}
+
+html.dark-mode .mistake-reason {
+  border-top-color: rgba(248, 113, 113, 0.3);
+}
+
 html.dark-mode .insight-panel {
   background: #1F1B14;
   border-color: #78350F;
@@ -220,8 +232,13 @@ html.dark-mode .zh-text,
 html.dark-mode .dialogue-zh,
 html.dark-mode .core-text,
 html.dark-mode .memory-text,
-html.dark-mode .mistake-why {
+html.dark-mode .mistake-why,
+html.dark-mode .mistake-reason {
   color: #CBD5E1;
+}
+
+html.dark-mode .mistake-text {
+  color: #E2E8F0;
 }
 
 html.dark-mode .grammar-hl {
