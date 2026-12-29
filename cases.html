@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261228-1" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261229-ux1" />
   <style>
     .scenario-stage { max-width: 920px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
     .scenario-meta-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-sub); }
@@ -52,6 +52,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <nav class="app-toolbar" aria-label="對症案例工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
@@ -86,7 +87,8 @@
     <span>🍵 <strong>生活症狀對症調理拆解：</strong>點擊每篇案例的「<strong>！展開調理拆解</strong>」查看體質辨證與穴位食療步驟，並可一鍵直達對應心智圖與 SVG 視覺分頁。</span>
   </div>
 
-  <main class="scenario-stage">
+  <main class="scenario-stage" id="main-content">
+    <h1 class="sr-only">日常症狀對症調理案例拆解</h1>
     <div class="scenario-meta-bar">
       <span id="caseCount"></span>
       <a href="reference.html" style="color:#1E565E;font-weight:800;text-decoration:none;">🧭 不確定自己的體質？去做 30 秒體質自測 →</a>
@@ -95,7 +97,7 @@
   </main>
 
   <script src="data/cases_data.js?v=20261229-1"></script>
-  <script src="site_ux.js?v=20261228-1"></script>
+  <script src="site_ux.js?v=20261229-ux1"></script>
   <script>
     (() => {
       const listEl = document.getElementById("caseList");

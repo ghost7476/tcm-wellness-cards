@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261229-ux1" />
   <style>
     .herbs-stage { max-width: 960px; margin: 14px auto 56px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
     .bag-guide { background: var(--bg-card); border: 1.5px solid #D9CEB8; border-radius: 14px; padding: 13px 16px; }
@@ -106,6 +106,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <nav class="app-toolbar" aria-label="健保中藥工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
@@ -143,7 +144,8 @@
     <span>💊 <strong>健保核可科學中藥用藥說明：</strong>本頁整理台灣健保常見濃縮中藥（複方／單方），協助民眾看懂藥袋與了解藥效方向；<strong>切勿自行停藥、增減劑量或抓藥服用</strong>。若懷孕、哺乳、肝腎異常或同時服用西藥（特別是抗凝血劑、降血壓／降血糖藥），請務必告知醫師與藥師。</span>
   </div>
 
-  <main class="herbs-stage">
+  <main class="herbs-stage" id="main-content">
+    <h1 class="sr-only">健保核可科學中藥速查（複方・單方）</h1>
     <div class="mode-switch-bar" role="tablist" aria-label="健保中藥與漢方茶飲切換">
       <button class="mode-switch-btn active" data-section="herbs" type="button">💊 健保核可科學中藥（62 項）</button>
       <button class="mode-switch-btn" data-section="teas" type="button">🍵 居家安全漢方茶飲與湯品（12 道）</button>
@@ -312,7 +314,7 @@
 
   <script src="data/herbs_db.js?v=20261219-10"></script>
   <script src="data/tea_recipes.js?v=20261219-10"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="site_ux.js?v=20261229-ux1"></script>
   <script>
     (() => {
       const allHerbs = window.TCM_HERBS_DB || [];
