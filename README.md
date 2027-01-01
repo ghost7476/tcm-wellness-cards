@@ -1,7 +1,8 @@
 # 中醫體質調理與日常穴位養生圖卡（TCM Wellness & Acupressure Cards）
 
 > 🌐 **線上網站**：https://vicatlas.cc/tcm-wellness-cards/  
-> 🧭 **心智圖學習基地總入口**：https://vicatlas.cc/
+> 🧭 **心智圖學習基地總入口**：https://vicatlas.cc/  
+> 🤖 **製作聲明**：本專案由 AI 協助製作。
 
 基於「純靜態 HTML / CSS / Vanilla JS ＋ 內聯 SVG 視覺化元件 ＋ 離線 PWA」打造的溫潤草本宣紙風中醫養生互動圖卡網站，免註冊、免建置、手機可一鍵安裝離線查閱。
 
